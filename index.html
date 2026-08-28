@@ -1,0 +1,1093 @@
+<title>结缘</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=ZCOOL+XiaoWei&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+JP:wght@500;700&display=swap">
+<style>
+  :root {
+    --bg: #F7F4F2;
+    --card: #FDFCFB;
+    --ink: #2B2321;
+    --muted: #857A76;
+    --faint: #B5AAA5;
+    --line: #E6DEDA;
+    --beni: #C73E3A;
+    --beni-deep: #9E2F2B;
+    --beni-tint: #F9ECEA;
+    --ai: #33566B;
+    --ai-tint: #EDF1F3;
+    --gold: #B08A3E;
+    --gold-tint: #F6F0E2;
+    --cta-bg: #C73E3A;
+    --cta-ink: #FFF6F2;
+    --cta-sub: #F3CFC7;
+    --shadow: 0 1px 3px rgba(43, 35, 33, 0.06);
+    --font-display: "ZCOOL XiaoWei", "Noto Serif SC", "Songti SC", "SimSun", serif;
+    --font-body: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    --font-jp: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", "MS PMincho", serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #1A1412;
+      --card: #241C19;
+      --ink: #EDE4DF;
+      --muted: #A2938D;
+      --faint: #6E605A;
+      --line: #3A2F2B;
+      --beni: #E0625A;
+      --beni-deep: #EA857D;
+      --beni-tint: #33211E;
+      --ai: #8FB4CC;
+      --ai-tint: #1F2A32;
+      --gold: #CFa75E;
+      --gold-tint: #2E2617;
+      --cta-bg: #8C302B;
+      --cta-ink: #F7E9E4;
+      --cta-sub: #D9A79D;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #1A1412;
+    --card: #241C19;
+    --ink: #EDE4DF;
+    --muted: #A2938D;
+    --faint: #6E605A;
+    --line: #3A2F2B;
+    --beni: #E0625A;
+    --beni-deep: #EA857D;
+    --beni-tint: #33211E;
+    --ai: #8FB4CC;
+    --ai-tint: #1F2A32;
+    --gold: #CFA75E;
+    --gold-tint: #2E2617;
+    --cta-bg: #8C302B;
+    --cta-ink: #F7E9E4;
+    --cta-sub: #D9A79D;
+    --shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+  button { font-family: inherit; cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--beni); outline-offset: 2px; border-radius: 4px; }
+
+  .wrap { max-width: 640px; margin: 0 auto; padding: 20px 18px 72px; }
+
+  /* ---------- 首页头部 ---------- */
+  .masthead { display: flex; align-items: center; gap: 14px; margin-bottom: 6px; }
+  .seal {
+    width: 52px; height: 52px; flex: none;
+    border: 2px solid var(--beni);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-display);
+    font-size: 28px; color: var(--beni);
+    transform: rotate(-6deg);
+  }
+  .masthead h1 { font-family: var(--font-display); font-size: 30px; font-weight: 400; line-height: 1.2; letter-spacing: 0.06em; }
+  .masthead .tag { font-size: 12.5px; color: var(--muted); letter-spacing: 0.04em; margin-top: 2px; }
+  .masthead .tag .jp { font-family: var(--font-jp); }
+
+  .overall { margin: 18px 0 14px; }
+  .overall .nums { display: flex; justify-content: space-between; align-items: baseline; font-size: 12.5px; color: var(--muted); margin-bottom: 6px; }
+  .overall .nums b { color: var(--ink); font-size: 15px; font-variant-numeric: tabular-nums; }
+  .bar { height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
+  .bar i { display: block; height: 100%; border-radius: 3px; background: linear-gradient(90deg, var(--beni), var(--gold)); transition: width 0.4s ease; }
+
+  .intro {
+    position: relative;
+    background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+    padding: 12px 40px 12px 14px; font-size: 13px; color: var(--muted); margin-bottom: 14px;
+    box-shadow: var(--shadow);
+  }
+  .intro b { color: var(--ink); font-weight: 500; }
+  .intro .close {
+    position: absolute; top: 6px; right: 6px; width: 28px; height: 28px;
+    border: none; background: none; color: var(--faint); font-size: 16px; line-height: 1; border-radius: 6px;
+  }
+
+  /* ---------- 下一步 ---------- */
+  .next {
+    display: block; width: 100%; text-align: left; border: none;
+    background: var(--cta-bg); color: var(--cta-ink);
+    border-radius: 12px; padding: 14px 16px; margin-bottom: 10px;
+    box-shadow: var(--shadow);
+  }
+  .next .eyebrow { font-size: 11.5px; letter-spacing: 0.18em; color: var(--cta-sub); margin-bottom: 5px; }
+  .next .body { display: flex; align-items: center; gap: 10px; }
+  .next .txt { flex: 1; font-size: 15px; font-weight: 500; line-height: 1.5; }
+  .next .txt small { display: block; font-weight: 400; font-size: 12px; color: var(--cta-sub); margin-top: 2px; }
+  .next .arr { flex: none; font-size: 18px; color: var(--cta-sub); }
+  .next.done { background: var(--gold-tint); color: var(--ink); border: 1px solid var(--gold); }
+  .next.done .eyebrow, .next.done .txt small, .next.done .arr { color: var(--gold); }
+
+  /* ---------- 路线图 ---------- */
+  .road-title { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
+  .road-title .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--beni); }
+  .road-title h2 { font-family: var(--font-display); font-size: 19px; font-weight: 400; letter-spacing: 0.05em; }
+  .road-title .rule { flex: 1; height: 1px; background: var(--line); }
+
+  .road { list-style: none; position: relative; }
+  .road::before {
+    content: ""; position: absolute; left: 13px; top: 10px; bottom: 26px; width: 2px;
+    background: var(--beni); opacity: 0.22;
+  }
+  .road li { position: relative; padding: 0 0 16px 40px; }
+  .knot {
+    position: absolute; left: 5px; top: 16px; width: 18px; height: 18px; border-radius: 50%;
+    border: 2px solid var(--beni); background: var(--bg); z-index: 1;
+  }
+  .knot.doing { box-shadow: 0 0 0 3px var(--gold-tint), 0 0 0 4px var(--gold); }
+  .knot.done { background: var(--beni); }
+  .knot.done::after { content: "✓"; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: var(--card); font-size: 11px; }
+
+  .stage-card {
+    display: block; width: 100%; text-align: left; position: relative;
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+    padding: 14px 44px 14px 16px; box-shadow: var(--shadow); color: var(--ink);
+  }
+  .stage-card .top { display: flex; align-items: baseline; gap: 8px; }
+  .stage-card .num { font-family: var(--font-display); color: var(--beni); font-size: 15px; }
+  .stage-card h3 { font-family: var(--font-display); font-size: 19px; font-weight: 400; letter-spacing: 0.03em; }
+  .stage-card .goal { font-size: 12.5px; color: var(--muted); margin: 4px 0 10px; line-height: 1.6; }
+  .stage-card .meta { display: flex; align-items: center; gap: 10px; font-size: 11.5px; color: var(--muted); }
+  .stage-card .mini { flex: 1; height: 4px; border-radius: 2px; background: var(--line); overflow: hidden; }
+  .stage-card .mini i { display: block; height: 100%; background: linear-gradient(90deg, var(--beni), var(--gold)); border-radius: 2px; }
+  .stage-card .st { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .stage-card .st.doing { color: var(--beni); }
+  .stage-card .st.done { color: var(--gold); }
+  .vjp {
+    position: absolute; right: 12px; top: 14px;
+    writing-mode: vertical-rl; font-family: var(--font-jp); font-size: 12px;
+    color: var(--faint); letter-spacing: 0.2em;
+  }
+  .stamp {
+    position: absolute; right: 34px; top: 12px; width: 40px; height: 40px;
+    border: 2px solid var(--beni); border-radius: 50%; color: var(--beni);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-display); font-size: 19px;
+    transform: rotate(-10deg); opacity: 0.85; background: var(--card);
+  }
+
+  footer { margin-top: 30px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--faint); line-height: 1.8; }
+
+  /* ---------- 阶段页 ---------- */
+  .topbar {
+    position: sticky; top: 0; z-index: 5;
+    display: flex; align-items: center; gap: 10px;
+    background: var(--bg); padding: 12px 0 10px; margin-bottom: 4px;
+    border-bottom: 1px solid var(--line);
+  }
+  .back {
+    border: 1px solid var(--line); background: var(--card); color: var(--ink);
+    border-radius: 8px; padding: 5px 12px; font-size: 13px; flex: none;
+  }
+  .topbar .t { flex: 1; min-width: 0; }
+  .topbar .t h2 { font-family: var(--font-display); font-size: 19px; font-weight: 400; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .topbar .t .sub { font-size: 11.5px; color: var(--muted); }
+  .topbar .t .sub .jp { font-family: var(--font-jp); }
+  .topbar .pc { flex: none; font-size: 13px; color: var(--beni); font-variant-numeric: tabular-nums; }
+
+  .goalcard {
+    background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--gold);
+    border-radius: 10px; padding: 12px 14px; margin: 14px 0 6px; box-shadow: var(--shadow);
+  }
+  .goalcard .lab { font-size: 11.5px; letter-spacing: 0.16em; color: var(--gold); margin-bottom: 3px; }
+  .goalcard p { font-size: 14px; line-height: 1.7; }
+  .goalcard .dur { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+  .sec { margin-top: 26px; }
+  .sec-head { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+  .sec-head .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--beni); flex: none; }
+  .sec-head h3 { font-family: var(--font-display); font-size: 18px; font-weight: 400; letter-spacing: 0.04em; white-space: nowrap; }
+  .sec-head .rule { flex: 1; height: 1px; background: var(--line); }
+  .sec-head .cnt { font-size: 11.5px; color: var(--faint); font-variant-numeric: tabular-nums; }
+
+  .group-name { font-size: 12px; letter-spacing: 0.12em; color: var(--muted); margin: 16px 0 8px; display: flex; align-items: center; gap: 8px; }
+  .group-name::before { content: ""; width: 14px; height: 1px; background: var(--beni); opacity: 0.6; }
+
+  .check {
+    display: flex; gap: 12px; align-items: flex-start;
+    background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+    padding: 12px 14px; margin-bottom: 8px; box-shadow: var(--shadow); cursor: pointer;
+  }
+  .check input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .box {
+    flex: none; width: 22px; height: 22px; border-radius: 50%;
+    border: 2px solid var(--faint); margin-top: 2px;
+    display: flex; align-items: center; justify-content: center;
+    color: transparent; font-size: 12px; transition: all 0.15s ease;
+  }
+  .check input:checked ~ .box { background: var(--beni); border-color: var(--beni); color: var(--card); }
+  .check input:focus-visible ~ .box { outline: 2px solid var(--beni); outline-offset: 2px; }
+  .check .ct { flex: 1; }
+  .check .ct .t { display: block; font-size: 14.5px; font-weight: 500; line-height: 1.55; }
+  .check input:checked ~ .ct .t { color: var(--muted); }
+  .check .ct .d { display: block; font-size: 12.5px; color: var(--muted); margin-top: 3px; line-height: 1.65; }
+  .check.flash { animation: flashbg 1.6s ease 1; }
+  @keyframes flashbg { 0% { background: var(--beni-tint); } 100% { background: var(--card); } }
+
+  .cul {
+    background: var(--ai-tint); border-left: 3px solid var(--ai);
+    border-radius: 0 10px 10px 0; padding: 11px 14px; margin-bottom: 8px;
+  }
+  .cul .t { font-size: 13.5px; font-weight: 700; color: var(--ai); margin-bottom: 2px; }
+  .cul .d { font-size: 13px; line-height: 1.7; }
+
+  .ph {
+    position: relative; background: var(--card); border: 1px solid var(--line);
+    border-radius: 10px; padding: 12px 14px; margin-bottom: 8px; box-shadow: var(--shadow);
+  }
+  .ph .jp { font-family: var(--font-jp); font-size: 15.5px; line-height: 1.75; padding-right: 48px; }
+  .ph .ro { font-size: 11.5px; color: var(--faint); font-style: italic; margin-top: 2px; letter-spacing: 0.02em; }
+  .ph .cn { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .ph .note { font-size: 12px; color: var(--gold); margin-top: 4px; }
+  .ph .cp {
+    position: absolute; top: 10px; right: 10px;
+    border: 1px solid var(--line); background: var(--bg); color: var(--muted);
+    font-size: 11.5px; border-radius: 6px; padding: 3px 9px;
+  }
+
+  .trap {
+    background: var(--beni-tint); border: 1px dashed var(--beni);
+    border-radius: 10px; padding: 11px 14px; margin-bottom: 8px;
+  }
+  .trap .t { font-size: 13.5px; font-weight: 700; color: var(--beni-deep); margin-bottom: 2px; }
+  .trap .d { font-size: 13px; line-height: 1.7; }
+
+  .pager { display: flex; gap: 10px; margin-top: 30px; }
+  .pager button {
+    flex: 1; border: 1px solid var(--line); background: var(--card); color: var(--ink);
+    border-radius: 10px; padding: 11px; font-size: 13.5px;
+  }
+  .pager button .s { display: block; font-size: 11px; color: var(--muted); }
+  .pager button:disabled { opacity: 0.4; cursor: default; }
+
+  #toast {
+    position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%) translateY(10px);
+    background: var(--ink); color: var(--bg); font-size: 13px;
+    padding: 8px 18px; border-radius: 99px; opacity: 0; pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease; z-index: 20; max-width: 86vw; text-align: center;
+  }
+  #toast.on { opacity: 0.95; transform: translateX(-50%) translateY(0); }
+
+  /* ---------- 联络工具 ---------- */
+  .toolbtns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 26px; }
+  .toolbtn {
+    text-align: left; background: var(--card); border: 1px solid var(--line);
+    border-radius: 12px; padding: 11px 14px; color: var(--ink); box-shadow: var(--shadow);
+  }
+  .toolbtn .s { display: block; font-size: 11px; letter-spacing: 0.14em; color: var(--muted); margin-bottom: 2px; }
+  .toolbtn .m { display: block; font-size: 14.5px; font-weight: 500; }
+  .toolbtn .j { display: block; font-family: var(--font-jp); font-size: 11px; color: var(--faint); margin-top: 2px; }
+
+  .stage-tools { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+  .minilink {
+    border: 1px solid var(--line); background: var(--card); color: var(--ai);
+    font-size: 12.5px; border-radius: 99px; padding: 5px 13px;
+  }
+
+  .note-card {
+    background: var(--gold-tint); border-left: 3px solid var(--gold);
+    border-radius: 0 10px 10px 0; padding: 10px 14px; margin-bottom: 10px;
+    font-size: 12.5px; line-height: 1.7; color: var(--ink);
+  }
+
+  .app-card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+    padding: 12px 14px; margin-bottom: 8px; box-shadow: var(--shadow);
+  }
+  .app-card .row1 { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .app-card .nm { font-size: 15px; font-weight: 700; }
+  .app-card .nj { font-family: var(--font-jp); font-size: 11.5px; color: var(--faint); }
+  .app-card .chip { font-size: 11px; color: var(--ai); background: var(--ai-tint); border-radius: 99px; padding: 1px 9px; }
+  .app-card .lk {
+    margin-left: auto; font-size: 12px; color: var(--beni); text-decoration: none;
+    border: 1px solid var(--line); border-radius: 99px; padding: 2px 11px; white-space: nowrap;
+  }
+  .app-card .desc { font-size: 13px; line-height: 1.7; margin-top: 5px; }
+  .app-card .meta { font-size: 12px; color: var(--muted); margin-top: 3px; }
+  .app-card .warn2 { font-size: 12px; color: var(--beni-deep); margin-top: 3px; line-height: 1.65; }
+
+  .seg { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 4px; }
+  .seg button {
+    border: 1px solid var(--line); background: var(--card); color: var(--ink);
+    border-radius: 99px; padding: 6px 13px; font-size: 12.5px;
+  }
+  .seg button.on { background: var(--beni); border-color: var(--beni); color: var(--cta-ink); }
+
+  .gen-tip { font-size: 12px; color: var(--faint); margin: 8px 0 12px; line-height: 1.7; }
+  .field { margin-bottom: 10px; }
+  .field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+  .field select, .field input {
+    width: 100%; padding: 9px 12px; border: 1px solid var(--line); border-radius: 8px;
+    background: var(--card); color: var(--ink); font-size: 14px; font-family: inherit;
+  }
+  .gen-out {
+    background: var(--card); border: 1.5px solid var(--beni); border-radius: 12px;
+    padding: 14px; margin-top: 14px;
+  }
+  .gen-out .jp { font-family: var(--font-jp); font-size: 15.5px; line-height: 1.8; }
+  .gen-out .ro { font-size: 11.5px; color: var(--faint); font-style: italic; margin-top: 4px; }
+  .gen-out .cn { font-size: 13px; color: var(--muted); margin-top: 6px; }
+  .gen-copy {
+    margin-top: 12px; width: 100%; border: none; background: var(--cta-bg); color: var(--cta-ink);
+    border-radius: 10px; padding: 11px; font-size: 14px;
+  }
+
+  .hide { display: none !important; }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+  }
+</style>
+
+<div class="wrap">
+  <div id="home"></div>
+  <div id="stage" class="hide"></div>
+  <div id="tools" class="hide"></div>
+</div>
+<div id="toast" role="status"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ================= 数据 ================= */
+  var STAGES = [
+    {
+      id: "s0", num: "〇", cn: "准备期", jp: "準備", jpv: "ととのえる",
+      goal: "用 1〜3 个月把语言、形象、心态调到“可以开始”的状态。地基打好，后面每一步都省力。",
+      dur: "建议用时：1〜3 个月（与阶段一可并行）",
+      groups: [ { name: "", items: [
+        { t: "明确你的主场景", d: "人在日本／人在中国／远程认识，三种打法完全不同。阶段一的渠道清单已按场景分好，先想清楚你走哪条路。" },
+        { t: "日语学到能日常闲聊（目标 N4→N3）", d: "每天 30 分钟，优先听力和口语。会日语是最大的诚意信号：能用中文或英文谈恋爱的日本女生非常少，指望对方迁就等于筛掉 95% 的人。" },
+        { t: "装上 HelloTalk / Tandem，每天互动 15 分钟", d: "发动态、互改句子。既练语言，本身也是最自然的认识渠道之一。" },
+        { t: "建立「清潔感」", d: "每月理发、修眉、衣服合身无褶皱、鞋干净、口气体味管理。日本择偶调查里“清潔感”常年第一，而且完全可以后天养成。" },
+        { t: "准备 3〜5 张自然照片", d: "清晰笑容的生活照、兴趣照（做饭／旅行／运动）、一张全身照。避免：健身房自拍、墨镜遮脸、过度滤镜。" },
+        { t: "补齐文化通识", d: "本音建前、察空气、告白文化、AA 与请客、圣诞夜＝情侣节。本 app 每个阶段的「文化要点」都值得先通读一遍。" },
+        { t: "摆正心态", d: "目标是遇到一个合拍的人，而不是集齐“日本女友”这个标签。把对方当具体的人看，是一切的前提，也是最大的加分项。" }
+      ] } ],
+      culture: [
+        { t: "清潔感 ＞ 颜值", d: "调查中日本女性最看重的外在因素常年是清洁感而不是五官。发型、指甲、衣物平整、气味，全是可控项——这是普通人最划算的投资。" },
+        { t: "本音（ほんね）与建前（たてまえ）", d: "表面客气是社交默认值，“下次一起去吧”多半是客套。判断好感看行动：是否主动回消息、是否答应有具体时间的邀约。" },
+        { t: "语言即诚意", d: "你努力说日语这件事本身就会被加分；哪怕说得磕绊，态度分已经到手。" }
+      ],
+      phrases: [
+        { jp: "はじめまして。◯◯です。中国から来ました。", ro: "Hajimemashite. __ desu. Chūgoku kara kimashita.", cn: "初次见面，我是◯◯，来自中国。" },
+        { jp: "日本語を勉強しています。間違えたら教えてください。", ro: "Nihongo o benkyō shite imasu. Machigaetara oshiete kudasai.", cn: "我在学日语，说错了请告诉我。", note: "示弱＋请教，是最好用的开场姿态" },
+        { jp: "よろしくお願いします。", ro: "Yoroshiku onegai shimasu.", cn: "请多关照。" }
+      ],
+      traps: [
+        { t: "「动漫式开场」", d: "上来就说“我喜欢日本动漫所以想找日本女友”——这是把人当文化周边，对方立刻能感觉到。动漫可以当话题，不能当动机。" },
+        { t: "速成 PUA 教程", d: "日本社交圈小、口碑传播快，套路一旦被识破基本社死。真诚＋礼仪的长期收益远高于话术。" },
+        { t: "幻想滤镜", d: "“日本女生都温柔顾家”是刻板印象。人与人的差异远大于国别差异，带着滤镜开始的关系走不远。" }
+      ]
+    },
+    {
+      id: "s1", num: "一", cn: "认识", jp: "出会い", jpv: "であい",
+      goal: "打开 2〜3 个稳定渠道，每周有新的有效对话，1〜2 个月内约成第一次见面。",
+      dur: "建议用时：1〜2 个月",
+      groups: [
+        { name: "通用 · 线上资料", items: [
+          { t: "用日语写好 200 字自我介绍", d: "模板见下方「日语宝典」。认真填写的资料在日本交友文化里＝认真程度本身。" },
+          { t: "照片按阶段〇准备的传 3〜5 张", d: "首图必须是清晰的笑容生活照。" },
+          { t: "首条消息公式：具体夸资料一点 ＋ 一个轻问题", d: "例：「京都の写真、素敵ですね！紅葉の季節に行ったんですか？」群发感强的“こんにちは”几乎没有回复率。" },
+          { t: "掌握标准节奏", d: "匹配 → 聊 5〜10 个来回 → 交换 LINE → 聊 1〜2 周 → 约见面。太快要联系方式会被防备，拖太久会凉。" }
+        ] },
+        { name: "场景 A · 人在日本", items: [
+          { t: "注册主力恋爱 App", d: "Pairs（用户最多、认真恋爱向）、with（性格测试匹配）、Omiai（婚活向）、tapple（轻松向）。Tinder 偏休闲，认真找对象不建议主打。" },
+          { t: "每周 1 次线下活动", d: "Meetup 搜「国際交流」「言語交換」；趣味サークル（登山、料理教室、桌游）是最自然的认识场景。" },
+          { t: "街コン・相席ラウンジ当练习场", d: "练开口、练读空气，别指望在这里直接遇到真爱。" }
+        ] },
+        { name: "场景 B · 人在中国", items: [
+          { t: "定位日本人聚集的城市和街区", d: "上海（古北・虹桥）日本人最多，另有大连、苏州、北京、广州。日料街的居酒屋常客化，自然认识常客和店员。" },
+          { t: "HelloTalk / Tandem 认真运营", d: "位置与目标语言设置好。在华日本人也用它找语伴，线上转线下饭局很自然。" },
+          { t: "参加日语角、中日交流活动", d: "高校日语角、日企联谊、文化活动，都是低压力场景。" }
+        ] },
+        { name: "场景 C · 远程开始", items: [
+          { t: "语伴深聊 → 语音视频 → 计划一次见面", d: "远程起步周期长，1〜3 个月内要见到面，否则热度维持不住。" },
+          { t: "把远程当“入口”而不是常态", d: "关系要落地，绕不开“谁去谁的城市”。这个问题越早想清楚越好。" }
+        ] }
+      ],
+      culture: [
+        { t: "资料完整度＝认真程度", d: "日本交友 App 文化里，资料空白、照片敷衍的人会被直接划掉。你的资料就是你的第一次见面。" },
+        { t: "回复节奏", d: "隔几个小时回复很正常，不要连环追问。要警惕的是“回复间隔越来越长＋句子越来越短”这个趋势。" },
+        { t: "从敬语开始", d: "线上聊天先用です・ます体。对方先切换到随意的タメ口你再跟上——这个切换本身就是关系升温的标志。" }
+      ],
+      phrases: [
+        { jp: "はじめまして！◯◯といいます。上海出身で、今は東京でITの仕事をしています。休みの日はカフェ巡りと料理が好きです。日本語はまだ勉強中ですが、真剣に出会いを探しています。気軽にメッセージください！", ro: "（自我介绍模板，替换成你的城市和工作）", cn: "初次见面！我叫◯◯，上海人，现在在东京做 IT。休息日喜欢逛咖啡店和做饭。日语还在学，希望认真地认识朋友。欢迎随时发消息！", note: "改成自己的信息再用，别整段照抄" },
+        { jp: "プロフィールの京都の写真、素敵ですね！紅葉の季節に行ったんですか？", ro: "Purofīru no Kyōto no shashin, suteki desu ne! Kōyō no kisetsu ni ittan desu ka?", cn: "你资料里京都的照片真好看！是红叶季去的吗？", note: "首条消息示范：具体＋好回答" },
+        { jp: "よかったら、LINE交換しませんか？", ro: "Yokattara, LINE kōkan shimasen ka?", cn: "方便的话，要不要交换 LINE？" }
+      ],
+      traps: [
+        { t: "聊到投资＝诈骗", d: "没聊几句就推荐炒币、荐股、“教你做副业”的，无论多好看，直接拉黑。外国人是杀猪盘的重点目标。" },
+        { t: "酒托（ぼったくり／美人局）", d: "刚匹配就热情约你去“她熟的店”的，大概率是酒托。第一次见面永远约在你也查得到的连锁咖啡或餐厅。" },
+        { t: "已婚装单身", d: "只在工作日白天有空、周末节假日永远消失、坚决不肯视频的，要多留个心眼。" }
+      ]
+    },
+    {
+      id: "s2", num: "二", cn: "约会", jp: "デート", jpv: "デート",
+      goal: "3 次左右约会内互相确认心意，完成告白、确定关系——在日本，不告白就不算在交往。",
+      dur: "建议用时：1〜2 个月",
+      groups: [ { name: "", items: [
+        { t: "第一次约会：白天咖啡或午餐，90〜120 分钟", d: "短一点，意犹未尽好过冷场。地点选交通方便、你提前查好的店，订位。" },
+        { t: "提前 10 分钟到", d: "迟到在日本约会里是硬伤。真要迟到，提前用 LINE 报备并郑重道歉。" },
+        { t: "买单：主动请，但不纠缠", d: "结账时说「ここは出すよ」；对方坚持 AA（割り勘）就爽快接受。第一次男方请客仍是主流安全牌。" },
+        { t: "当晚发感谢 LINE", d: "道谢 ＋ 提一个今天聊到的细节 ＋「また会いたいな」。当晚发是标准礼仪，拖到第二天就凉了半截。" },
+        { t: "第二次约会按她的兴趣定", d: "美术馆、水族馆、散步＋晚餐都合适。间隔控制在 1〜2 周内，拖久热度会散。" },
+        { t: "第三次约会前后：准备告白", d: "读透下方「告白文化」。这是中日恋爱差异最大、最不能跳过的一步。" },
+        { t: "学会体面退场", d: "约 3 次都被婉拒且对方不给替代时间＝委婉拒绝。发一句「今まで楽しかった、ありがとう」收尾，不纠缠。" }
+      ] } ],
+      culture: [
+        { t: "告白文化（本阶段最重要）", d: "在日本，不告白＝没在交往。哪怕约会多次、牵过手，也只是「曖昧な関係」。由一方明确说出「付き合ってください」，关系才正式成立。时机通常在第 3 次约会前后；对方持续答应单独见面，多半就是在等这句话。她回「考えさせて」（让我想想）是真的在考虑，等 3〜7 天，别追问。" },
+        { t: "肢体节奏更慢热", d: "普遍比国内观念更保守，确定关系前贸然牵手拥抱容易被判轻浮。先告白、再推进，顺序别反。" },
+        { t: "既読スルー（已读不回）", d: "已读几小时不回很正常——工作中不看手机是常态，别脑补。真正的信号是回复越来越短、约会越来越难约。" },
+        { t: "话题安全区", d: "美食、旅行、她的兴趣、两国文化差异的趣事。避开：前任、收入炫耀、政治历史争论、对外貌的点评。" }
+      ],
+      phrases: [
+        { jp: "今度の土曜日、ランチでもどうですか？", ro: "Kondo no doyōbi, ranchi demo dō desu ka?", cn: "这周六要不要一起吃个午饭？", note: "邀约给出具体时间，好答应也好改期" },
+        { jp: "今日はありがとう！すごく楽しかった。", ro: "Kyō wa arigatō! Sugoku tanoshikatta.", cn: "今天谢谢你！我玩得特别开心。", note: "约会当晚的感谢 LINE" },
+        { jp: "また会いたいな。", ro: "Mata aitai na.", cn: "还想再见到你。" },
+        { jp: "ここは出すよ。", ro: "Koko wa dasu yo.", cn: "这顿我来吧。" },
+        { jp: "◯◯さんのことが好きです。付き合ってください。", ro: "__-san no koto ga suki desu. Tsukiatte kudasai.", cn: "我喜欢你，请和我交往。", note: "告白标准句式：当面、看着对方、说清楚" }
+      ],
+      traps: [
+        { t: "第一次约会就送重礼／求交往", d: "「重い」（太沉重）是日本约会里的头号差评。节奏感本身就是魅力的一部分。" },
+        { t: "行程排满一整天", d: "第一次见面就安排 8 小时行程，对方压力极大。宁短勿长，留下“下次再见”的余地。" },
+        { t: "喝酒壮胆过量", d: "失态一次直接出局。居酒屋约会控制在微醺以下。" }
+      ]
+    },
+    {
+      id: "s3", num: "三", cn: "交往", jp: "交際", jpv: "つきあう",
+      goal: "经营 6〜12 个月稳定、有信任感的关系，把“以结婚为前提”变成两个人的共识。",
+      dur: "建议用时：6〜12 个月",
+      groups: [ { name: "", items: [
+        { t: "过好三大节点：圣诞夜・情人节・白色情人节", d: "12/24 圣诞夜是日本情侣一年中最重要的日子，提前 1 个月订餐厅；2/14 她送你巧克力；3/14 白色情人节你必须回礼，且价值不低于收到的。现在就写进日历。" },
+        { t: "记住纪念日", d: "交往纪念日（付き合った記念日）至少周年要有仪式感；不少情侣还过“月纪念”。" },
+        { t: "每 1〜2 个月一次正式约会 ＋ 小旅行里程碑", d: "温泉旅行是日本情侣关系升温的经典节点，通常意味着关系走向稳定。" },
+        { t: "见她的朋友", d: "被介绍进朋友圈＝被认可。表现要点：礼貌、让她有面子、不过度秀恩爱。" },
+        { t: "学会日式吵架", d: "日本式不满是“变冷”而不是“爆发”。她突然变客气、回复变短＝有情绪了。主动温和地问：「最近ちょっと元気ないね、何かあった？」" },
+        { t: "交往半年后自然谈未来", d: "将来住哪个国家、工作怎么安排、对结婚的想法。日本婚恋观里“交往＝以结婚为前提”的比例很高，别拖到对方不安。" },
+        { t: "语言与家庭，双向奔赴", d: "教她中文、带她见你的朋友并当好翻译。安全感是双向的——她面对你的世界时同样紧张。" },
+        { t: "异地恋定规则", d: "定死见面频率（1〜2 个月一次）和“异地截止日”：谁、什么时候、搬去哪。没有截止日的异地恋大概率无疾而终。" }
+      ] } ],
+      culture: [
+        { t: "察して文化", d: "期待伴侣“察觉”而不是自己明说。「大丈夫」不一定真的大丈夫。多看行为、少信字面，感觉不对就温和地主动问。" },
+        { t: "直球 vs 委婉", d: "中国式“你到底什么意思？！”的对质容易把日本伴侣吓退。同一个问题，换成关心句式，效果完全不同。" },
+        { t: "同棲（婚前同居）", d: "在日本很普遍，常被视为婚前的最后确认，一般交往一年以上后自然提起。" },
+        { t: "历史政治话题", d: "总会遇到。原则：就事论事、不代表国家辩论、不要求对方表态。你们是两个人，不是两个国家。" }
+      ],
+      phrases: [
+        { jp: "いつもありがとう。◯◯がいてくれて幸せだよ。", ro: "Itsumo arigatō. __ ga ite kurete shiawase da yo.", cn: "一直以来谢谢你。有你在我很幸福。" },
+        { jp: "最近ちょっと元気ないね、何かあった？", ro: "Saikin chotto genki nai ne, nanika atta?", cn: "最近有点没精神呢，发生什么了吗？", note: "破解“变冷”的钥匙：关心，不质问" },
+        { jp: "付き合って1年、ありがとう。これからもよろしくね。", ro: "Tsukiatte ichinen, arigatō. Korekara mo yoroshiku ne.", cn: "交往一周年了，谢谢你。以后也请多关照。" },
+        { jp: "将来のこと、そろそろ真剣に考えたいな。", ro: "Shōrai no koto, sorosoro shinken ni kangaetai na.", cn: "关于将来的事，我想认真考虑了。", note: "把关系推向婚姻的开场白" }
+      ],
+      traps: [
+        { t: "忘记白色情人节回礼", d: "杀伤力约等于忘记结婚纪念日。收了 2/14 的巧克力，3/14 必须有下文。" },
+        { t: "在她朋友面前争执或过度亲密", d: "两头都失分。群体场合最被看重的就是「空気を読む」。" },
+        { t: "用“忙”冷处理矛盾", d: "日式变冷＋中式回避＝双向误解加速器。矛盾出现后 48 小时内主动打破沉默。" }
+      ]
+    },
+    {
+      id: "s4", num: "四", cn: "见家长 · 求婚", jp: "挨拶とプロポーズ", jpv: "ごあいさつ",
+      goal: "让双方家庭点头，完成求婚与订婚。跨国婚姻的四个大问题（住哪国・彩礼・婚礼・孩子）在这个阶段全部对齐。",
+      dur: "建议用时：2〜3 个月",
+      groups: [
+        { name: "拜访她父母（結婚のご挨拶）", items: [
+          { t: "时机：两人对结婚达成一致后正式上门", d: "日本的通常流程：两人先定意向 → 拜访女方父母获得许可 → 求婚订婚在前后进行。具体顺序和她商量，按她家的习惯来。" },
+          { t: "着装：深色西装＋白衬衫＋擦亮的皮鞋", d: "哪怕对方说“随便穿”，也按正式来。第一印象没有第二次机会。" },
+          { t: "手土産：3000〜5000 日元的老铺点心", d: "提前问她父母的喜好；避开在她家附近就能买到的（显得没用心）。递上时说「お口に合えば嬉しいです」。" },
+          { t: "礼仪细节过一遍", d: "玄关脱鞋摆正朝外；被让座再坐；坐离门近的下座；茶点先道谢再动。" },
+          { t: "关键台词背熟", d: "见下方「日语宝典」。核心是两句：表明认真交往 ＋ 请求结婚许可。紧张没关系，诚恳最重要。" },
+          { t: "提前准备必问题", d: "工作与收入、将来住在哪国、孩子怎么打算、“为什么是我女儿”。答案要具体，并和她提前对好口径。" }
+        ] },
+        { name: "你的父母这边", items: [
+          { t: "提前给爸妈打文化预防针", d: "讲清楚：日本没有彩礼文化（結納也在消失）、婚礼形式不同、她可能不会说中文。提前降低错位期待。" },
+          { t: "安排她见你父母", d: "你全程当翻译；教她几句中文问候（“叔叔阿姨好”），效果拔群。" }
+        ] },
+        { name: "两家见面 · 订婚", items: [
+          { t: "办一场顔合わせ食事会", d: "现代日本的主流做法（代替传统結納）：两家在酒店或料亭吃饭、互相介绍、交换薄礼。两家语言不通，你要提前准备双语流程单。" },
+          { t: "彩礼／結納问题先由你俩谈妥", d: "中国家庭可能期待彩礼，日本家庭大概率没有这个概念。给不给、给多少、算谁的钱——必须在两家见面前达成一致。" }
+        ] },
+        { name: "求婚", items: [
+          { t: "婚約指輪预算：日本平均 30〜40 万日元", d: "“三个月工资”是上世纪的营销话术，别当真。两人一起去选在日本很普遍；也可以先用求婚戒、后补正式戒。" },
+          { t: "形式看她的性格", d: "多数日本女性偏好两人私密场合的求婚；公开、快闪式求婚要慎用。" },
+          { t: "台词一句就够", d: "「結婚してください」。比长篇演讲更有力。" }
+        ] }
+      ],
+      culture: [
+        { t: "姓氏问题提前聊", d: "日本国内婚姻要求夫妻同姓，但跨国婚姻不适用——她默认保留原姓；如果她想改姓，婚后 6 个月内到役所申请即可。提前说清，别让她以为必须改姓。" },
+        { t: "結納 vs 顔合わせ", d: "传统結納（聘礼仪式）在日本已是少数派，主流是轻松的顔合わせ食事会。两家相隔两国的，简化操作也完全可以接受。" },
+        { t: "婚前四大必聊", d: "住哪国、彩礼／礼金、婚礼办几场办在哪、孩子的国籍与教育。任何一条没对齐就求婚，都是给未来埋雷。" }
+      ],
+      phrases: [
+        { jp: "◯◯さんと、結婚を前提に真剣にお付き合いさせていただいています。", ro: "__-san to, kekkon o zentei ni shinken ni otsukiai sasete itadaite imasu.", cn: "我正以结婚为前提，认真地与令爱交往。" },
+        { jp: "本日は、結婚のお許しをいただきたく参りました。", ro: "Honjitsu wa, kekkon no oyurushi o itadakitaku mairimashita.", cn: "今天登门，是想请求二位允许我们结婚。" },
+        { jp: "お口に合えば嬉しいです。", ro: "Okuchi ni aeba ureshii desu.", cn: "希望合您口味。", note: "递手土産时说" },
+        { jp: "結婚してください。", ro: "Kekkon shite kudasai.", cn: "请和我结婚。" }
+      ],
+      traps: [
+        { t: "空手上门", d: "无论她怎么说“不用带东西”，手土産都不能省。这是及格线，不是加分项。" },
+        { t: "跟她父亲拼酒", d: "日本没有拼酒文化，被劝酒也浅尝辄止。喝到失态直接出局。" },
+        { t: "越过她直接推进", d: "所有节奏都要和她商量着来。她才是你在她家的“向导”，擅自行动只会添乱。" }
+      ]
+    },
+    {
+      id: "s5", num: "五", cn: "结婚手续", jp: "入籍", jpv: "にゅうせき",
+      goal: "完成两国婚姻登记、办好签证，正式成为合法夫妻。手续繁琐但都有明确路径，照清单走就行。",
+      dur: "建议用时：2〜6 个月（含签证审查）",
+      groups: [
+        { name: "第一步 · 选登记路线", items: [
+          { t: "决定先在哪国登记", d: "人在日本 → 路线 A 更顺；人在中国 → 路线 B。只需在一国完成登记，再向另一国申报即可，不要两头重复登记。" }
+        ] },
+        { name: "路线 A · 先在日本登记", items: [
+          { t: "中方办「婚姻要件具備証明書」", d: "到中国驻日使领馆办理，带护照＋在留卡，部分馆需预约。这是证明你单身、可依法结婚的文件。" },
+          { t: "两人向市区町村役所提交婚姻届", d: "需要 2 名成年证人签名（朋友即可）。窗口受理当天婚姻即成立。" },
+          { t: "领受理証明書并办 Apostille 附加证明", d: "2023 年 11 月起中国适用海牙公约：日本文件办 Apostille 后即可在国内使用，不再需要领事认证。另备有资质的中文翻译。" },
+          { t: "回国更新婚姻状况", d: "到户籍地派出所／民政部门更新。各地要求不一，出发前先电话确认材料清单。" }
+        ] },
+        { name: "路线 B · 先在中国登记", items: [
+          { t: "日方办「婚姻要件具備証明書」", d: "在日本法务局或日本驻华使领馆申领，附中文翻译。" },
+          { t: "到涉外婚姻登记机关登记", d: "在中方户籍所在省的涉外婚姻登记处办理，带双方护照、日方证明＋翻译、合影照片，当场领结婚证。" },
+          { t: "3 个月内向日本提交「報告的届出」", d: "到日本市区町村役所或日本驻华使领馆提交婚姻届，附中国结婚证＋认证＋日文翻译。现在就设好日历提醒，逾期很麻烦。" }
+        ] },
+        { name: "配偶签证 · 去日本生活", items: [
+          { t: "申请在留資格「日本人の配偶者等」", d: "日方作为代理人，向出入国在留管理局递交在留資格認定証明書（COE）申请。" },
+          { t: "核心材料用心做", d: "質問書（相识经过写具体：时间线、见面记录）、不同时期的合影、聊天记录节选、日方的课税·纳税证明、身元保証書。材料越真实详尽，审查越快（通常 1〜3 个月）。" },
+          { t: "凭 COE 换签证赴日", d: "COE 寄到后，在日本驻华使领馆或代办机构办签证，入境时领在留卡。" }
+        ] },
+        { name: "或者 · 她来中国生活", items: [
+          { t: "办 Q1 私人事务签证（家庭团聚）", d: "凭结婚证及认证材料申请，入境后 30 日内到出入境管理部门办居留许可。" }
+        ] },
+        { name: "婚礼", items: [
+          { t: "定婚礼形式和预算", d: "日本平均挙式＋披露宴约 300 万日元，宾客随礼（ご祝儀）3 万日元起。近年“只领证＋婚纱写真”也很流行。常见解法：日本办小型仪式＋中国办婚宴。" },
+          { t: "两边婚宴时间隔开", d: "两国都办的话间隔 1〜3 个月，别把自己和家人都累垮。" }
+        ] },
+        { name: "婚后备忘", items: [
+          { t: "孩子的国籍问题婚前聊清", d: "中日都不承认双重国籍。孩子出生可在两边申报，但按日本现行规定成年前后须做国籍选择（以最新法规为准）。在哪国上学、姓什么，提前有共识。" },
+          { t: "按时更新在留资格", d: "配偶签证首次多为 1 年，到期前更新。婚姻满 3 年且在日居住满 1 年后，可研究永住申请（以入管最新指引为准）。" }
+        ] }
+      ],
+      culture: [
+        { t: "先领证后办婚礼是日本常态", d: "入籍（领证）和挙式（婚礼）在日本是两件事，先入籍、婚礼慢慢筹备很普遍，不必赶在同一天。" },
+        { t: "手续的本质是“证明真实”", d: "跨国婚姻审查防的是假结婚。你们真实的相识记录——聊天、合照、机票——从现在开始都值得留档。" }
+      ],
+      phrases: [
+        { jp: "婚姻届（こんいんとどけ）", ro: "kon'in todoke", cn: "结婚登记表——向役所提交的那张纸" },
+        { jp: "婚姻要件具備証明書", ro: "kon'in yōken gubi shōmeisho", cn: "婚姻要件具备证明——证明单身、可依法结婚" },
+        { jp: "報告的届出（ほうこくてきとどけで）", ro: "hōkokuteki todokede", cn: "婚姻报告登记——先在国外登记后，向日本申报" },
+        { jp: "在留資格認定証明書（COE）", ro: "zairyū shikaku nintei shōmeisho", cn: "在留资格认定证明书——配偶签证的核心文件" },
+        { jp: "質問書（しつもんしょ）", ro: "shitsumonsho", cn: "问卷——写你们相识经过的申请材料" },
+        { jp: "顔合わせ（かおあわせ）", ro: "kaoawase", cn: "两家见面餐会" }
+      ],
+      traps: [
+        { t: "材料造假／中介过度包装", d: "配偶签证审查的就是真实性。造假＝拒签＋留案底。自己写的真实故事最有力。" },
+        { t: "拖过 3 个月申报期", d: "先在中国登记的，向日本的報告的届出有 3 个月期限，别拖。" },
+        { t: "拿旧攻略当真", d: "手续和材料清单随政策变化。动手前必看三处官网：中国驻日使领馆、日本出入国在留管理厅、户籍地民政部门。" }
+      ]
+    }
+  ];
+
+  /* ================= 状态 ================= */
+  var KEY = "enmusubi.v1";
+  function loadStore() {
+    try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; }
+  }
+  function saveStore(s) {
+    try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) { /* 隐身模式等场景下静默降级 */ }
+  }
+  var store = loadStore();
+  store.checks = store.checks || {};
+  store.names = store.names || {};
+
+  function itemKey(si, gi, ii) { return si + ":" + gi + ":" + ii; }
+  function stageCount(si) {
+    var total = 0, done = 0;
+    STAGES[si].groups.forEach(function (g, gi) {
+      g.items.forEach(function (_, ii) {
+        total++;
+        if (store.checks[itemKey(si, gi, ii)]) done++;
+      });
+    });
+    return { total: total, done: done };
+  }
+  function overallCount() {
+    var t = 0, d = 0;
+    STAGES.forEach(function (_, si) { var c = stageCount(si); t += c.total; d += c.done; });
+    return { total: t, done: d };
+  }
+  function nextAction() {
+    for (var si = 0; si < STAGES.length; si++) {
+      for (var gi = 0; gi < STAGES[si].groups.length; gi++) {
+        var items = STAGES[si].groups[gi].items;
+        for (var ii = 0; ii < items.length; ii++) {
+          if (!store.checks[itemKey(si, gi, ii)]) {
+            return { si: si, gi: gi, ii: ii, item: items[ii] };
+          }
+        }
+      }
+    }
+    return null;
+  }
+
+  /* ================= 工具 ================= */
+  var $home = document.getElementById("home");
+  var $stage = document.getElementById("stage");
+  var $tools = document.getElementById("tools");
+  var $toast = document.getElementById("toast");
+  var toastTimer = null;
+  function toast(msg) {
+    $toast.textContent = msg;
+    $toast.classList.add("on");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { $toast.classList.remove("on"); }, 1800);
+  }
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { toast("已复制日语原文"); }, function () { fallbackCopy(text); });
+    } else { fallbackCopy(text); }
+  }
+  function fallbackCopy(text) {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      toast(ok ? "已复制日语原文" : "复制失败，请长按文字手动复制");
+    } catch (e) { toast("复制失败，请长按文字手动复制"); }
+  }
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+  function escA(s) { return esc(s).replace(/"/g, "&quot;"); }
+
+  /* ================= 首页 ================= */
+  function renderHome() {
+    var oc = overallCount();
+    var pct = oc.total ? Math.round(oc.done / oc.total * 100) : 0;
+    var na = nextAction();
+
+    var html = "";
+    html += '<header class="masthead">'
+         +  '<div class="seal" aria-hidden="true">結</div>'
+         +  '<div><h1>结缘</h1><div class="tag"><span class="jp">出会いから結婚まで</span> · 从认识到结婚的行动路线</div></div>'
+         +  "</header>";
+
+    html += '<div class="overall"><div class="nums"><span>全程进度 · 共 ' + oc.total + " 项行动</span><b>" + oc.done + " / " + oc.total + "　" + pct + '%</b></div><div class="bar"><i style="width:' + pct + '%"></i></div></div>';
+
+    if (!store.introDismissed) {
+      html += '<div class="intro" id="introTip">这是一份<b>从认识到结婚</b>的行动路线图：点进你所处的阶段，按清单一项项做，勾选进度会自动保存在本机。前提只有一个：<b>以真诚与尊重待人</b>。<button class="close" id="introClose" aria-label="关闭提示">×</button></div>';
+    }
+
+    if (na) {
+      var st = STAGES[na.si];
+      html += '<button class="next" id="nextBtn"><div class="eyebrow">下一步行动 · NEXT</div><div class="body"><div class="txt">' + esc(na.item.t) + "<small>阶段" + st.num + " · " + esc(st.cn) + "</small></div><div class=\"arr\">→</div></div></button>";
+    } else {
+      html += '<button class="next done" id="nextBtn"><div class="eyebrow">全部完成</div><div class="body"><div class="txt">恭喜！全程 ' + oc.total + ' 项行动全部完成。<small>お幸せに——祝你们幸福 🎊</small></div><div class="arr">✓</div></div></button>';
+    }
+
+    html += '<div class="toolbtns">'
+         +  '<button class="toolbtn" id="tbApps"><span class="s">结交途径</span><span class="m">软件与相亲渠道</span><span class="j">どこで出会う？</span></button>'
+         +  '<button class="toolbtn" id="tbGen"><span class="s">联络话术</span><span class="m">日语消息生成器</span><span class="j">なんて送る？</span></button>'
+         +  "</div>";
+
+    html += '<div class="road-title"><span class="dot"></span><h2>六个阶段</h2><span class="rule"></span></div>';
+
+    html += '<ol class="road">';
+    STAGES.forEach(function (s, si) {
+      var c = stageCount(si);
+      var p = c.total ? Math.round(c.done / c.total * 100) : 0;
+      var status, stCls, knotCls;
+      if (c.done === c.total) { status = "已完成"; stCls = "done"; knotCls = "done"; }
+      else if (c.done > 0) { status = "进行中"; stCls = "doing"; knotCls = "doing"; }
+      else { status = "未开始"; stCls = ""; knotCls = ""; }
+      if (na && na.si === si && c.done === 0) { knotCls = "doing"; }
+      html += '<li><span class="knot ' + knotCls + '" aria-hidden="true"></span>'
+           +  '<button class="stage-card" data-si="' + si + '">'
+           +  '<span class="vjp" aria-hidden="true">' + esc(s.jp) + "</span>"
+           +  (c.done === c.total ? '<span class="stamp" aria-hidden="true">済</span>' : "")
+           +  '<div class="top"><span class="num">' + s.num + "</span><h3>" + esc(s.cn) + "</h3></div>"
+           +  '<div class="goal">' + esc(s.goal) + "</div>"
+           +  '<div class="meta"><div class="mini"><i style="width:' + p + '%"></i></div><span class="st ' + stCls + '">' + c.done + "/" + c.total + " · " + status + "</span></div>"
+           +  "</button></li>";
+    });
+    html += "</ol>";
+
+    html += "<footer>内容为一般性文化倾向与流程参考，人与人差异很大，请以眼前这个具体的人为准。婚姻登记与签证手续以使领馆、役所及民政部门官网最新要求为准。<br>愿你以真诚待人，好运自来。結んだ縁を、大切に。</footer>";
+
+    $home.innerHTML = html;
+
+    var nextBtn = document.getElementById("nextBtn");
+    if (nextBtn && na) {
+      nextBtn.addEventListener("click", function () { openStage(na.si, itemKey(na.si, na.gi, na.ii)); });
+    }
+    document.getElementById("tbApps").addEventListener("click", function () { openTools("apps"); });
+    document.getElementById("tbGen").addEventListener("click", function () { openTools("gen"); });
+    var introClose = document.getElementById("introClose");
+    if (introClose) {
+      introClose.addEventListener("click", function () {
+        store.introDismissed = true; saveStore(store);
+        var tip = document.getElementById("introTip");
+        if (tip) tip.remove();
+      });
+    }
+    Array.prototype.forEach.call($home.querySelectorAll(".stage-card"), function (btn) {
+      btn.addEventListener("click", function () { openStage(parseInt(btn.getAttribute("data-si"), 10), null); });
+    });
+  }
+
+  /* ================= 阶段页 ================= */
+  function renderStage(si, focusKey) {
+    var s = STAGES[si];
+    var c = stageCount(si);
+    var p = c.total ? Math.round(c.done / c.total * 100) : 0;
+
+    var html = "";
+    html += '<div class="topbar"><button class="back" id="backBtn">← 路线图</button>'
+         +  '<div class="t"><h2>阶段' + s.num + " · " + esc(s.cn) + '</h2><div class="sub"><span class="jp">' + esc(s.jp) + "</span> · " + esc(s.jpv) + '</div></div>'
+         +  '<div class="pc" id="stagePct">' + p + "%</div></div>";
+
+    html += '<div class="goalcard"><div class="lab">本阶段目标</div><p>' + esc(s.goal) + '</p><div class="dur">' + esc(s.dur) + "</div></div>";
+
+    if (si === 1) {
+      html += '<div class="stage-tools"><button class="minilink" id="lkApps">配套 · 软件与相亲渠道</button><button class="minilink" id="lkGen">配套 · 消息生成器</button></div>';
+    }
+
+    html += '<section class="sec"><div class="sec-head"><span class="dot"></span><h3>行动清单</h3><span class="rule"></span><span class="cnt" id="secCnt">' + c.done + "/" + c.total + "</span></div>";
+    s.groups.forEach(function (g, gi) {
+      if (g.name) html += '<div class="group-name">' + esc(g.name) + "</div>";
+      g.items.forEach(function (it, ii) {
+        var k = itemKey(si, gi, ii);
+        var checked = store.checks[k] ? " checked" : "";
+        html += '<label class="check" data-k="' + k + '"><input type="checkbox" data-k="' + k + '"' + checked + '><span class="box" aria-hidden="true">✓</span><span class="ct"><span class="t">' + esc(it.t) + "</span>" + (it.d ? '<span class="d">' + esc(it.d) + "</span>" : "") + "</span></label>";
+      });
+    });
+    html += "</section>";
+
+    if (s.culture && s.culture.length) {
+      html += '<section class="sec"><div class="sec-head"><span class="dot"></span><h3>文化要点</h3><span class="rule"></span></div>';
+      s.culture.forEach(function (cu) {
+        html += '<div class="cul"><div class="t">' + esc(cu.t) + '</div><div class="d">' + esc(cu.d) + "</div></div>";
+      });
+      html += "</section>";
+    }
+
+    if (s.phrases && s.phrases.length) {
+      html += '<section class="sec"><div class="sec-head"><span class="dot"></span><h3>日语宝典</h3><span class="rule"></span></div>';
+      s.phrases.forEach(function (ph, pi) {
+        html += '<div class="ph"><button class="cp" data-pi="' + pi + '">复制</button><div class="jp">' + esc(ph.jp) + '</div><div class="ro">' + esc(ph.ro) + '</div><div class="cn">' + esc(ph.cn) + "</div>" + (ph.note ? '<div class="note">◎ ' + esc(ph.note) + "</div>" : "") + "</div>";
+      });
+      html += "</section>";
+    }
+
+    if (s.traps && s.traps.length) {
+      html += '<section class="sec"><div class="sec-head"><span class="dot"></span><h3>避坑指南</h3><span class="rule"></span></div>';
+      s.traps.forEach(function (tr) {
+        html += '<div class="trap"><div class="t">' + esc(tr.t) + '</div><div class="d">' + esc(tr.d) + "</div></div>";
+      });
+      html += "</section>";
+    }
+
+    html += '<div class="pager">';
+    html += si > 0
+      ? '<button id="prevBtn"><span class="s">上一阶段</span>阶段' + STAGES[si - 1].num + " · " + esc(STAGES[si - 1].cn) + "</button>"
+      : "<button disabled><span class=\"s\">上一阶段</span>—</button>";
+    html += si < STAGES.length - 1
+      ? '<button id="nextStageBtn"><span class="s">下一阶段</span>阶段' + STAGES[si + 1].num + " · " + esc(STAGES[si + 1].cn) + "</button>"
+      : "<button disabled><span class=\"s\">下一阶段</span>—</button>";
+    html += "</div>";
+
+    $stage.innerHTML = html;
+
+    document.getElementById("backBtn").addEventListener("click", goHome);
+    var lkApps = document.getElementById("lkApps");
+    if (lkApps) lkApps.addEventListener("click", function () { openTools("apps"); });
+    var lkGen = document.getElementById("lkGen");
+    if (lkGen) lkGen.addEventListener("click", function () { openTools("gen"); });
+    var prevBtn = document.getElementById("prevBtn");
+    if (prevBtn) prevBtn.addEventListener("click", function () { openStage(si - 1, null); });
+    var nxBtn = document.getElementById("nextStageBtn");
+    if (nxBtn) nxBtn.addEventListener("click", function () { openStage(si + 1, null); });
+
+    Array.prototype.forEach.call($stage.querySelectorAll('input[type="checkbox"]'), function (cb) {
+      cb.addEventListener("change", function () {
+        var k = cb.getAttribute("data-k");
+        if (cb.checked) store.checks[k] = true; else delete store.checks[k];
+        saveStore(store);
+        var cc = stageCount(si);
+        var pp = cc.total ? Math.round(cc.done / cc.total * 100) : 0;
+        document.getElementById("stagePct").textContent = pp + "%";
+        document.getElementById("secCnt").textContent = cc.done + "/" + cc.total;
+        if (cb.checked && cc.done === cc.total) toast("阶段" + s.num + "全部完成！済 ✓");
+      });
+    });
+
+    Array.prototype.forEach.call($stage.querySelectorAll(".cp"), function (btn) {
+      btn.addEventListener("click", function () {
+        copyText(s.phrases[parseInt(btn.getAttribute("data-pi"), 10)].jp);
+      });
+    });
+
+    if (focusKey) {
+      var target = $stage.querySelector('.check[data-k="' + focusKey + '"]');
+      if (target) {
+        setTimeout(function () {
+          target.scrollIntoView({ block: "center", behavior: "smooth" });
+          target.classList.add("flash");
+        }, 80);
+      }
+    }
+  }
+
+  /* ================= 联络工具 · 软件名录 ================= */
+  var TOOL_GROUPS = [
+    { name: "恋爱交友 App · 主战场（基本需要人在日本）",
+      note: "注册通常需要日本手机号，并按日本法律用证件做年齢確認（在留卡、护照等）；男性付费、女性免费是行业惯例，价格以官方现价为准。人还在国内的，这一组先收藏，落地日本再开。",
+      apps: [
+        { nm: "Pairs", nj: "ペアーズ", tags: ["认真恋爱", "体量最大"], desc: "日本用户量最大的恋爱交友 App，认真恋爱向的主流之选，地方城市也有足够的用户。", meta: "男性约 3,500〜4,500 日元/月 · 女性免费", url: "https://pairs.lv" },
+        { nm: "with", nj: "ウィズ", tags: ["性格匹配", "20代为主"], desc: "心理·性格测试匹配是特色，看重“聊得来”，用户以 20 多岁为主。", meta: "男性约 3,600 日元/月起 · 女性免费", url: "https://with.is" },
+        { nm: "Omiai", nj: "オミアイ", tags: ["婚活向"], desc: "名字就是“相亲”：以结婚为目标的用户比例高，节奏认真，适合直奔主题的人。", meta: "男性约 4,000 日元/月起 · 女性免费", url: "https://www.omiai-jp.com" },
+        { nm: "tapple", nj: "タップル", tags: ["轻松", "兴趣匹配"], desc: "按兴趣标签轻松匹配，偏年轻休闲，适合练手、扩大接触面。", meta: "男性约 3,700 日元/月起 · 女性免费", url: "https://tapple.me" },
+        { nm: "Tinder", nj: "ティンダー", tags: ["休闲", "免费可用"], desc: "外国人多、有免费档，但在日本偏休闲短期关系，认真找对象不要主打它。", meta: "有免费档", url: "https://tinder.com" }
+      ] },
+    { name: "语言交换 · 国内或远程起步的首选",
+      note: "免费、全球可用、不需要日本身份。人在国内或远程开始，主力就是这两个：目标语言设日语、主页认真写，每天 15 分钟互动。",
+      apps: [
+        { nm: "HelloTalk", nj: "ハロートーク", tags: ["语伴", "免费", "国内可用"], desc: "最大的语伴社区，日本用户多。发动态、互改句子，从帮忙纠错自然聊起来。", meta: "免费（有增值服务）", url: "https://www.hellotalk.com" },
+        { nm: "Tandem", nj: "タンデム", tags: ["语伴", "免费"], desc: "语伴匹配更一对一，界面清爽。与 HelloTalk 二选一或同时用。", meta: "免费（有增值服务）", url: "https://tandem.net" }
+      ] },
+    { name: "线下交流 · 从线上走到线下",
+      apps: [
+        { nm: "Meetup", nj: "ミートアップ", tags: ["交流活动", "在日"], desc: "在日本搜「国際交流」「language exchange」，每周都有活动，是最自然的线下认识场景。", meta: "多数活动免费或数百日元", url: "https://www.meetup.com" }
+      ] },
+    { name: "线下相亲・婚活 · 直奔结婚的渠道（在日本）",
+      note: "这一组的共同点：认真、明码标价、但基本都需要日语沟通能力和在日身份。害怕开口的，先回阶段〇把日语练到能闲聊。",
+      apps: [
+        { nm: "街コンジャパン", nj: "machicon JAPAN", tags: ["聚合平台", "单场报名"], desc: "街コン和婚活派对的最大聚合报名平台，按城市、年龄段、主题（动漫/美食/运动）筛选场次，当天到场即可。", meta: "男性单场约 3,000〜8,000 日元", url: "https://machicon.jp" },
+        { nm: "PARTY☆PARTY", nj: "パーティーパーティー", tags: ["婚活派对"], desc: "IBJ 旗下的大型婚活派对品牌：一对一轮换聊天、当场配对，认真度比街コン高。", meta: "男性单场约 4,000〜7,000 日元", url: "https://www.partyparty.jp" },
+        { nm: "結婚相談所", nj: "IBJ 加盟店等", tags: ["最认真", "最贵"], desc: "实名审查＋专属顾问＋安排见面，成婚率数据公开，是日本最认真的相亲形态。外国人入会通常要求在日居住与日语能力，各店条件不同，先免费咨询再定。", meta: "年费约 20〜60 万日元起（入会金＋月费＋成婚料）", url: "https://www.ibjapan.jp" },
+        { nm: "相席屋・相席ラウンジ", nj: "あいせき", tags: ["随到随聊"], desc: "到店随机与女生拼桌吃饭聊天，男方按时间付费、女方免费。当练日语口语和胆量的场所，别当主战场。", meta: "男性按时计费（每 30 分钟约 1,500〜2,000 日元）" }
+      ] },
+    { name: "人在国内想相亲？先看这条",
+      note: "中国明令禁止设立商业性涉外婚介机构——国内打着「日本相亲」「包成功娶日本太太」旗号收高额中介费的，不是灰产就是骗局，一分钱都别交。人在国内的正路：语言交换软件认识 → 在华日本人社群、日语角 → 或规划赴日（工作/留学）后再用上面的渠道。",
+      apps: [] },
+    { name: "联络工具",
+      apps: [
+        { nm: "LINE", nj: "ライン", tags: ["必备", "日本的微信"], desc: "日本人的日常联络全在 LINE 上，交换 LINE 本身就是关系升级的标志。约会安排、日常分享都发生在这里。", meta: "免费", warn: "注意：中国大陆网络环境下无法直接使用；在华日本人大多装了微信，国内场景优先加微信。", url: "https://line.me" }
+      ] }
+  ];
+
+  /* ================= 联络工具 · 消息生成器 ================= */
+  function L(jp, ro, cn) { return { t: [jp, ro, cn] }; }
+  function V(k) { return { v: k }; }
+  function herField(k) {
+    return { k: k, label: "她的称呼（名字或姓氏）", type: "txt", ph: "例：さくら / 佐藤", store: "her",
+      fmt: function (v) { var n = v || "◯◯"; return [n + "さん、", (v || "__") + "-san,", n + "，"]; } };
+  }
+  var SCEN = [
+    { name: "首条消息（App）", tip: "具体夸资料里的一点＋一个好回答的问题，永远好过一句“こんにちは”。",
+      fields: [ { k: "topic", label: "她资料里的亮点", type: "sel", opts: [
+        ["旅行照片", "プロフィールの旅行の写真、素敵ですね。どこに行った時の写真ですか？", "Purofīru no ryokō no shashin, suteki desu ne. Doko ni itta toki no shashin desu ka?", "你资料里的旅行照片真棒，是在哪里拍的？"],
+        ["咖啡店", "カフェ巡りが好きなんですね。最近のおすすめのお店はありますか？", "Kafe meguri ga suki nan desu ne. Saikin no osusume no omise wa arimasu ka?", "你喜欢逛咖啡店呀，最近有推荐的店吗？"],
+        ["料理", "料理の写真、美味しそうですね。得意料理は何ですか？", "Ryōri no shashin, oishisō desu ne. Tokui ryōri wa nan desu ka?", "你做的菜看起来很好吃，拿手菜是什么？"],
+        ["电影", "映画が好きなんですね。最近見て良かった作品はありますか？", "Eiga ga suki nan desu ne. Saikin mite yokatta sakuhin wa arimasu ka?", "你喜欢电影呀，最近看过什么好片吗？"],
+        ["宠物", "ペットの写真、可愛いですね。お名前は何ですか？", "Petto no shashin, kawaii desu ne. Onamae wa nan desu ka?", "宠物照片好可爱，它叫什么名字？"] ] } ],
+      parts: [ L("はじめまして！", "Hajimemashite!", "初次见面！"), V("topic"), L("僕は中国出身で、日本語を勉強中です。よろしくお願いします！", "Boku wa Chūgoku shusshin de, Nihongo o benkyō-chū desu. Yoroshiku onegai shimasu!", "我来自中国，正在学日语，请多关照！") ] },
+    { name: "语伴开场", tip: "HelloTalk / Tandem 用。给对方一个回你的理由：你能帮她学中文。",
+      fields: [ { k: "me", label: "你的名字（日语或拼音）", type: "txt", ph: "例：李明 / リ・メイ", store: "me",
+        fmt: function (v) { var n = v || "◯◯"; return ["こんにちは！" + n + "といいます。", "Konnichiwa! " + (v || "__") + " to iimasu.", "你好！我叫" + n + "。"]; } } ],
+      parts: [ V("me"), L("中国語ネイティブで、日本語を勉強しています。よかったら言語交換しませんか？中国語の質問は、いつでも聞いてください！", "Chūgokugo neitibu de, Nihongo o benkyō shite imasu. Yokattara gengo kōkan shimasen ka? Chūgokugo no shitsumon wa, itsudemo kiite kudasai!", "我是中文母语者，正在学日语。方便的话要不要互相语言交换？中文问题随时问我！") ] },
+    { name: "提议换 LINE", tip: "聊了 5〜10 个来回、对方回复稳定之后再提。给足台阶，不显急。",
+      fields: [],
+      parts: [ L("いつも話すの楽しいです！もしよかったら、LINE交換しませんか？もちろん、まだ早かったら大丈夫です！", "Itsumo hanasu no tanoshii desu! Moshi yokattara, LINE kōkan shimasen ka? Mochiron, mada hayakattara daijōbu desu!", "每次和你聊天都很开心！方便的话，要不要交换 LINE？当然，觉得还早的话也完全没关系！") ] },
+    { name: "首次邀约", tip: "给出具体时间＋轻量项目（午餐/咖啡），对方好答应、也好改期。",
+      fields: [ herField("her"),
+        { k: "day", label: "时间", type: "sel", opts: [
+          ["这周六", "今度の土曜日", "kondo no doyōbi", "这周六"],
+          ["这周日", "今度の日曜日", "kondo no nichiyōbi", "这周日"],
+          ["下周找一天", "来週のどこかで", "raishū no dokoka de", "下周找一天"] ] },
+        { k: "meal", label: "项目", type: "sel", opts: [
+          ["午餐", "ランチ", "ranchi", "吃个午饭"],
+          ["咖啡", "カフェ", "kafe", "喝杯咖啡"],
+          ["晚餐", "晩ご飯", "bangohan", "吃个晚饭"] ] } ],
+      parts: [ V("her"), L("もしよかったら、", "moshi yokattara,", "方便的话，"), V("day"), L("、一緒に", "issho ni", "要不要一起"), V("meal"), L("でもどうですか？美味しいお店を見つけたので！", "demo dō desu ka? Oishii omise o mitsuketa node!", "？我找到一家不错的店！") ] },
+    { name: "迟到报备", tip: "一旦可能迟到就立刻发，比到了再道歉好十倍。",
+      fields: [ { k: "m", label: "预计迟到", type: "sel", opts: [
+        ["5 分钟", "5分", "gofun", "5 分钟"],
+        ["10 分钟", "10分", "juppun", "10 分钟"],
+        ["15 分钟", "15分", "jūgofun", "15 分钟"],
+        ["20 分钟", "20分", "nijuppun", "20 分钟"] ] } ],
+      parts: [ L("ごめんなさい！電車が遅れていて、", "Gomen nasai! Densha ga okurete ite,", "对不起！电车晚点了，我大概要迟到"), V("m"), L("ほど遅れそうです。急いで向かっています！", "hodo okuresō desu. Isoide mukatte imasu!", "。正在赶过去！") ] },
+    { name: "约会后感谢", tip: "当晚发是标准礼仪。提一个当天聊过的细节，好感翻倍。",
+      fields: [ herField("her"),
+        { k: "t", label: "今天聊得开心的话题", type: "sel", opts: [
+          ["美食", "料理の話", "ryōri no hanashi", "聊美食的时候"],
+          ["旅行", "旅行の話", "ryokō no hanashi", "聊旅行的时候"],
+          ["电影", "映画の話", "eiga no hanashi", "聊电影的时候"],
+          ["咖啡店", "カフェの話", "kafe no hanashi", "聊咖啡店的时候"],
+          ["工作", "仕事の話", "shigoto no hanashi", "聊工作的时候"] ] } ],
+      parts: [ V("her"), L("今日は本当にありがとう！", "kyō wa hontō ni arigatō!", "今天真的谢谢你！"), V("t"), L("、すごく楽しかったです。また会いたいな。", "sugoku tanoshikatta desu. Mata aitai na.", "特别开心。还想再见到你。") ] },
+    { name: "再次邀约", tip: "趁热：在感谢消息里或第二天就提。项目从她的兴趣里挑。",
+      fields: [ { k: "p", label: "去哪", type: "sel", opts: [
+          ["美术馆", "美術館", "bijutsukan", "美术馆"],
+          ["水族馆", "水族館", "suizokukan", "水族馆"],
+          ["公园散步", "公園の散歩", "kōen no sanpo", "公园散步"],
+          ["新开的咖啡店", "新しいカフェ", "atarashii kafe", "新开的咖啡店"] ] },
+        { k: "her2", label: "她的称呼（名字或姓氏）", type: "txt", ph: "例：さくら / 佐藤", store: "her",
+          fmt: function (v) { var n = v || "◯◯"; return [n + "さんと行けたら嬉しいです。", (v || "__") + "-san to iketara ureshii desu.", "能和" + n + "一起去的话我会很开心。"]; } } ],
+      parts: [ L("この前はありがとう！今度、", "Kono mae wa arigatō! Kondo,", "上次谢谢你！下次要不要一起去"), V("p"), L("に一緒に行きませんか？", "ni issho ni ikimasen ka?", "？"), V("her2") ] }
+  ];
+
+  var genScen = 0;
+  var genSel = {};
+  var genCur = { jp: "" };
+
+  function fieldVal(f) {
+    if (f.type === "sel") { return genSel[genScen + ":" + f.k] || 0; }
+    return store.names[f.store] || "";
+  }
+  function compose(sc) {
+    var jp = [], ro = [], cn = [];
+    sc.parts.forEach(function (p) {
+      var tuple;
+      if (p.t) { tuple = p.t; }
+      else {
+        var f = null;
+        sc.fields.forEach(function (ff) { if (ff.k === p.v) f = ff; });
+        if (!f) return;
+        tuple = f.type === "sel" ? f.opts[fieldVal(f)].slice(1) : f.fmt(fieldVal(f).trim());
+      }
+      jp.push(tuple[0]); ro.push(tuple[1]); cn.push(tuple[2]);
+    });
+    return { jp: jp.join(""), ro: ro.join(" "), cn: cn.join("") };
+  }
+  function updateGenOut() {
+    var out = compose(SCEN[genScen]);
+    genCur = out;
+    var j = document.getElementById("goJp"), r = document.getElementById("goRo"), c = document.getElementById("goCn");
+    if (j) { j.textContent = out.jp; r.textContent = out.ro; c.textContent = out.cn; }
+  }
+  function renderGen() {
+    var sc = SCEN[genScen];
+    var box = document.getElementById("genBox");
+    var html = '<div class="gen-tip">' + esc(sc.tip) + "</div>";
+    sc.fields.forEach(function (f, fi) {
+      html += '<div class="field"><label for="gf' + fi + '">' + esc(f.label) + "</label>";
+      if (f.type === "sel") {
+        html += '<select id="gf' + fi + '" data-fi="' + fi + '">';
+        f.opts.forEach(function (o, oi) {
+          html += '<option value="' + oi + '"' + (fieldVal(f) === oi ? " selected" : "") + ">" + esc(o[0]) + "</option>";
+        });
+        html += "</select>";
+      } else {
+        html += '<input id="gf' + fi + '" data-fi="' + fi + '" type="text" placeholder="' + escA(f.ph || "") + '" value="' + escA(fieldVal(f)) + '" autocomplete="off">';
+      }
+      html += "</div>";
+    });
+    html += '<div class="gen-out"><div class="jp" id="goJp"></div><div class="ro" id="goRo"></div><div class="cn" id="goCn"></div></div>';
+    html += '<button class="gen-copy" id="genCopy">复制日语原文</button>';
+    html += '<div class="gen-tip">复制后粘贴到对应软件里发送。发之前自己读一遍，最好再改一句，让它有你自己的味道。</div>';
+    box.innerHTML = html;
+
+    sc.fields.forEach(function (f, fi) {
+      var el = document.getElementById("gf" + fi);
+      if (f.type === "sel") {
+        el.addEventListener("change", function () {
+          genSel[genScen + ":" + f.k] = el.selectedIndex;
+          updateGenOut();
+        });
+      } else {
+        el.addEventListener("input", function () {
+          store.names[f.store] = el.value;
+          saveStore(store);
+          updateGenOut();
+        });
+      }
+    });
+    document.getElementById("genCopy").addEventListener("click", function () { copyText(genCur.jp); });
+    updateGenOut();
+  }
+  function renderTools(focus) {
+    var html = "";
+    html += '<div class="topbar"><button class="back" id="toolsBack">← 路线图</button>'
+         +  '<div class="t"><h2>联络工具</h2><div class="sub"><span class="jp">つながる道具箱</span> · 结识渠道与消息话术</div></div></div>';
+
+    html += '<section class="sec" id="secApps"><div class="sec-head"><span class="dot"></span><h3>渠道名录 · 软件与线下</h3><span class="rule"></span></div>';
+    TOOL_GROUPS.forEach(function (g) {
+      html += '<div class="group-name">' + esc(g.name) + "</div>";
+      if (g.note) html += '<div class="note-card">' + esc(g.note) + "</div>";
+      g.apps.forEach(function (a) {
+        html += '<div class="app-card"><div class="row1"><span class="nm">' + esc(a.nm) + '</span><span class="nj">' + esc(a.nj) + "</span>";
+        a.tags.forEach(function (tg) { html += '<span class="chip">' + esc(tg) + "</span>"; });
+        if (a.url) html += '<a class="lk" href="' + a.url + '" target="_blank" rel="noopener noreferrer">官网 ↗</a>';
+        html += "</div>";
+        html += '<div class="desc">' + esc(a.desc) + '</div><div class="meta">' + esc(a.meta) + "</div>";
+        if (a.warn) html += '<div class="warn2">' + esc(a.warn) + "</div>";
+        html += "</div>";
+      });
+    });
+    html += "</section>";
+
+    html += '<section class="sec" id="secGen"><div class="sec-head"><span class="dot"></span><h3>消息工具箱</h3><span class="rule"></span></div>'
+         +  '<div class="note-card">选场景 → 填一两个空 → 复制日语原文，粘贴到对应软件里。所有输入只保存在你自己的设备上。</div>'
+         +  '<div class="seg" id="segRow"></div><div id="genBox"></div></section>';
+
+    $tools.innerHTML = html;
+
+    document.getElementById("toolsBack").addEventListener("click", goHome);
+    var segRow = document.getElementById("segRow");
+    SCEN.forEach(function (s, i) {
+      var b = document.createElement("button");
+      b.textContent = s.name;
+      if (i === genScen) b.className = "on";
+      b.addEventListener("click", function () {
+        genScen = i;
+        Array.prototype.forEach.call(segRow.children, function (ch, ci) { ch.className = ci === i ? "on" : ""; });
+        renderGen();
+      });
+      segRow.appendChild(b);
+    });
+    renderGen();
+
+    if (focus === "gen") {
+      setTimeout(function () {
+        var sg = document.getElementById("secGen");
+        if (sg) sg.scrollIntoView({ block: "start", behavior: "auto" });
+      }, 30);
+    }
+  }
+  function openTools(focus) {
+    renderTools(focus);
+    $home.classList.add("hide");
+    $stage.classList.add("hide");
+    $tools.classList.remove("hide");
+    if (focus !== "gen") window.scrollTo(0, 0);
+  }
+
+  /* ================= 导航 ================= */
+  function openStage(si, focusKey) {
+    renderStage(si, focusKey);
+    $home.classList.add("hide");
+    $tools.classList.add("hide");
+    $stage.classList.remove("hide");
+    if (!focusKey) window.scrollTo(0, 0);
+  }
+  function goHome() {
+    renderHome();
+    $stage.classList.add("hide");
+    $tools.classList.add("hide");
+    $home.classList.remove("hide");
+    window.scrollTo(0, 0);
+  }
+
+  renderHome();
+})();
+</script>
