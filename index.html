@@ -307,8 +307,9 @@
   .app-card .nm { font-size: 15px; font-weight: 700; }
   .app-card .nj { font-family: var(--font-jp); font-size: 11.5px; color: var(--faint); }
   .app-card .chip { font-size: 11px; color: var(--ai); background: var(--ai-tint); border-radius: 99px; padding: 1px 9px; }
+  .app-card .lks { margin-left: auto; display: flex; gap: 6px; flex-wrap: wrap; }
   .app-card .lk {
-    margin-left: auto; font-size: 12px; color: var(--beni); text-decoration: none;
+    font-size: 12px; color: var(--beni); text-decoration: none;
     border: 1px solid var(--line); border-radius: 99px; padding: 2px 11px; white-space: nowrap;
   }
   .app-card .desc { font-size: 13px; line-height: 1.7; margin-top: 5px; }
@@ -550,13 +551,13 @@
         { name: "路线 A · 先在日本登记", items: [
           { t: "中方办「婚姻要件具備証明書」", d: "到中国驻日使领馆办理，带护照＋在留卡，部分馆需预约。这是证明你单身、可依法结婚的文件。" },
           { t: "两人向市区町村役所提交婚姻届", d: "需要 2 名成年证人签名（朋友即可）。窗口受理当天婚姻即成立。" },
-          { t: "领受理証明書并办 Apostille 附加证明", d: "2023 年 11 月起中国适用海牙公约：日本文件办 Apostille 后即可在国内使用，不再需要领事认证。另备有资质的中文翻译。" },
-          { t: "回国更新婚姻状况", d: "到户籍地派出所／民政部门更新。各地要求不一，出发前先电话确认材料清单。" }
+          { t: "领受理証明書并办 Apostille 附加证明", d: "受理証明書开 2 份原件（各几百日元，一份备用），可再加开配偶婚后的戸籍謄本。向日本外务省（东京／大阪窗口，可邮寄）申请 Apostille：免费，窗口约 2 个工作日、邮寄 1〜2 周；役所文件是公文书，无需先公证。2023 年 11 月起中国适用海牙公约，不再需要领事认证——再收「领事认证费」的中介都是坑。" },
+          { t: "回国更新婚姻状况", d: "回国找有资质的翻译公司翻译盖章（部分地区要求公证处翻译公证），带户口簿、身份证、受理証明書＋Apostille＋翻译到户籍地派出所，把婚姻状况改为已婚。注意：这是改户籍记载、不是重新登记，中国不会补发结婚证，别去民政局排队。无硬性期限但尽早办（买房限购认定、给她办 Q1 签证、继承都要用），文件尽量在开具 6 个月内使用；各地要求不一，去之前先电话问清材料清单。" }
         ] },
         { name: "路线 B · 先在中国登记", items: [
           { t: "日方办「婚姻要件具備証明書」", d: "在日本法务局或日本驻华使领馆申领，附中文翻译。" },
           { t: "到涉外婚姻登记机关登记", d: "在中方户籍所在省的涉外婚姻登记处办理，带双方护照、日方证明＋翻译、合影照片，当场领结婚证。" },
-          { t: "3 个月内向日本提交「報告的届出」", d: "到日本市区町村役所或日本驻华使领馆提交婚姻届，附中国结婚证＋认证＋日文翻译。现在就设好日历提醒，逾期很麻烦。" }
+          { t: "3 个月内向日本提交「報告的届出」", d: "到日本市区町村役所或日本驻华使领馆提交婚姻届，附中国结婚证＋认证＋日文翻译（认证＝在中国外交部或地方外办办 Apostille，中日之间已互免领事认证）。现在就设好日历提醒，逾期很麻烦。" }
         ] },
         { name: "配偶签证 · 去日本生活", items: [
           { t: "申请在留資格「日本人の配偶者等」", d: "日方作为代理人，向出入国在留管理局递交在留資格認定証明書（COE）申请。" },
@@ -873,7 +874,7 @@
       apps: [
         { nm: "街コンジャパン", nj: "machicon JAPAN", tags: ["聚合平台", "单场报名"], desc: "街コン和婚活派对的最大聚合报名平台，按城市、年龄段、主题（动漫/美食/运动）筛选场次，当天到场即可。", meta: "男性单场约 3,000〜8,000 日元", url: "https://machicon.jp" },
         { nm: "PARTY☆PARTY", nj: "パーティーパーティー", tags: ["婚活派对"], desc: "IBJ 旗下的大型婚活派对品牌：一对一轮换聊天、当场配对，认真度比街コン高。", meta: "男性单场约 4,000〜7,000 日元", url: "https://www.partyparty.jp" },
-        { nm: "結婚相談所", nj: "IBJ 加盟店等", tags: ["最认真", "最贵"], desc: "实名审查＋专属顾问＋安排见面，成婚率数据公开，是日本最认真的相亲形态。外国人入会通常要求在日居住与日语能力，各店条件不同，先免费咨询再定。", meta: "年费约 20〜60 万日元起（入会金＋月费＋成婚料）", url: "https://www.ibjapan.jp" },
+        { nm: "結婚相談所", nj: "IBJ 加盟店等", tags: ["最认真", "最贵"], desc: "实名审查＋专属顾问＋安排见面，成婚率数据公开，是日本最认真的相亲形态。外国人入会通常要求在日居住与日语能力，各店条件不同，先免费咨询再定：IBJ 官网可按地区搜加盟店，オーネット、ツヴァイ是可对比的大手直营。", meta: "年费约 20〜60 万日元起（入会金＋月费＋成婚料）", links: [ { label: "IBJ 連盟", url: "https://www.ibjapan.jp" }, { label: "オーネット", url: "https://onet.co.jp" }, { label: "ツヴァイ", url: "https://www.zwei.com" } ] },
         { nm: "相席屋・相席ラウンジ", nj: "あいせき", tags: ["随到随聊"], desc: "到店随机与女生拼桌吃饭聊天，男方按时间付费、女方免费。当练日语口语和胆量的场所，别当主战场。", meta: "男性按时计费（每 30 分钟约 1,500〜2,000 日元）" }
       ] },
     { name: "人在国内想相亲？先看这条",
@@ -1027,7 +1028,12 @@
       g.apps.forEach(function (a) {
         html += '<div class="app-card"><div class="row1"><span class="nm">' + esc(a.nm) + '</span><span class="nj">' + esc(a.nj) + "</span>";
         a.tags.forEach(function (tg) { html += '<span class="chip">' + esc(tg) + "</span>"; });
-        if (a.url) html += '<a class="lk" href="' + a.url + '" target="_blank" rel="noopener noreferrer">官网 ↗</a>';
+        var lks = a.links || (a.url ? [{ label: "官网", url: a.url }] : []);
+        if (lks.length) {
+          html += '<span class="lks">';
+          lks.forEach(function (lk) { html += '<a class="lk" href="' + lk.url + '" target="_blank" rel="noopener noreferrer">' + esc(lk.label) + " ↗</a>"; });
+          html += "</span>";
+        }
         html += "</div>";
         html += '<div class="desc">' + esc(a.desc) + '</div><div class="meta">' + esc(a.meta) + "</div>";
         if (a.warn) html += '<div class="warn2">' + esc(a.warn) + "</div>";
