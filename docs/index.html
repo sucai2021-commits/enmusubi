@@ -350,6 +350,61 @@
     border-radius: 10px; padding: 11px; font-size: 14px;
   }
 
+  /* ---------- 候选人对比台 ---------- */
+  .hubcard { position: relative; display: block; width: 100%; text-align: left; border: 1px solid var(--gold);
+    background: var(--gold-tint); border-radius: 12px; padding: 13px 16px; margin-bottom: 10px; box-shadow: var(--shadow); color: var(--ink); }
+  .hubcard .s { font-size: 11px; letter-spacing: 0.16em; color: var(--gold); margin-bottom: 3px; }
+  .hubcard .m { display: flex; align-items: center; gap: 10px; }
+  .hubcard .ti { flex: 1; font-size: 15.5px; font-weight: 600; }
+  .hubcard .ti .j { font-family: var(--font-jp); font-weight: 500; font-size: 11px; color: var(--faint); margin-left: 6px; }
+  .hubcard .ar { color: var(--gold); font-size: 18px; }
+  .hubcard .pv { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
+
+  .tk-actions { display: flex; gap: 8px; margin: 14px 0; flex-wrap: wrap; }
+  .tk-actions button { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 99px; padding: 7px 14px; font-size: 13px; }
+  .tk-actions button.primary { background: var(--beni); border-color: var(--beni); color: var(--cta-ink); }
+  .tk-actions button.danger { color: var(--beni-deep); }
+  .tk-actions button:disabled { opacity: 0.4; }
+
+  .empty { text-align: center; color: var(--muted); font-size: 13.5px; line-height: 1.9; padding: 30px 18px;
+    background: var(--card); border: 1px dashed var(--line); border-radius: 12px; }
+  .empty small { color: var(--faint); font-size: 12px; }
+
+  .cand { display: block; width: 100%; text-align: left; background: var(--card); border: 1px solid var(--line);
+    border-radius: 12px; padding: 13px 15px; margin-bottom: 9px; box-shadow: var(--shadow); color: var(--ink); }
+  .cand .r1 { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .cand .nm { font-size: 15.5px; font-weight: 700; }
+  .cand .chip { font-size: 11px; color: var(--ai); background: var(--ai-tint); border-radius: 99px; padding: 1px 9px; }
+  .cand .cstage { font-size: 11px; border: 1px solid var(--line); border-radius: 99px; padding: 1px 9px; }
+  .cand .fit { margin-left: auto; font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .cand .bar2 { height: 5px; border-radius: 3px; background: var(--line); margin-top: 8px; overflow: hidden; }
+  .cand .bar2 i { display: block; height: 100%; border-radius: 3px; background: linear-gradient(90deg, var(--beni), var(--gold)); }
+  .cand .note1 { font-size: 12.5px; color: var(--muted); margin-top: 6px; }
+
+  .form-row { margin-bottom: 12px; }
+  .form-row label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+  .form-row input, .form-row select, .form-row textarea { width: 100%; padding: 9px 12px; border: 1px solid var(--line);
+    border-radius: 8px; background: var(--card); color: var(--ink); font-size: 14px; font-family: inherit; }
+  .form-row textarea { min-height: 82px; resize: vertical; line-height: 1.6; }
+  .crit-row { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .crit-row .cl { flex: 1; font-size: 13.5px; }
+  .pips { display: flex; gap: 5px; flex: none; }
+  .pip { width: 21px; height: 21px; border-radius: 50%; border: 2px solid var(--faint); background: transparent; padding: 0; cursor: pointer; }
+  .pip.on { background: var(--beni); border-color: var(--beni); }
+
+  .crit-edit { display: flex; gap: 8px; margin-bottom: 8px; }
+  .crit-edit input { flex: 1; padding: 9px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); font-size: 14px; font-family: inherit; }
+  .crit-del { flex: none; width: 40px; border: 1px solid var(--line); background: var(--card); color: var(--faint); border-radius: 8px; font-size: 14px; cursor: pointer; }
+
+  .cmp-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--line); border-radius: 10px; }
+  .cmp { border-collapse: collapse; font-size: 12.5px; min-width: 100%; }
+  .cmp th, .cmp td { padding: 8px 10px; border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); text-align: center; white-space: nowrap; }
+  .cmp th:last-child, .cmp td:last-child { border-right: none; }
+  .cmp th:first-child, .cmp td:first-child { text-align: left; position: sticky; left: 0; background: var(--card); z-index: 1; }
+  .cmp thead th { background: var(--ai-tint); color: var(--ink); font-weight: 600; }
+  .cmp .fitrow td { font-weight: 700; }
+  .cell { display: inline-block; min-width: 24px; border-radius: 6px; padding: 1px 7px; font-variant-numeric: tabular-nums; font-weight: 600; }
+
   .hide { display: none !important; }
   @media (prefers-reduced-motion: reduce) {
     * { transition: none !important; animation: none !important; }
@@ -360,6 +415,7 @@
   <div id="home"></div>
   <div id="stage" class="hide"></div>
   <div id="tools" class="hide"></div>
+  <div id="tracker" class="hide"></div>
 </div>
 <div id="toast" role="status"></div>
 
@@ -615,6 +671,16 @@
   var store = loadStore();
   store.checks = store.checks || {};
   store.names = store.names || {};
+  store.candidates = store.candidates || [];
+  store.criteria = store.criteria || [
+    { id: "kids", label: "家庭观·想要孩子" },
+    { id: "values", label: "三观·价值观合" },
+    { id: "comm", label: "沟通舒适度" },
+    { id: "settle", label: "对定居/生活安排一致" },
+    { id: "attract", label: "吸引力·眼缘" },
+    { id: "money", label: "金钱观" },
+    { id: "serious", label: "对方认真度·推进意愿" }
+  ];
 
   function itemKey(si, gi, ii) { return si + ":" + gi + ":" + ii; }
   function stageCount(si) {
@@ -650,6 +716,7 @@
   var $home = document.getElementById("home");
   var $stage = document.getElementById("stage");
   var $tools = document.getElementById("tools");
+  var $tracker = document.getElementById("tracker");
   var $toast = document.getElementById("toast");
   var toastTimer = null;
   function toast(msg) {
@@ -703,6 +770,13 @@
       html += '<button class="next done" id="nextBtn"><div class="eyebrow">全部完成</div><div class="body"><div class="txt">恭喜！全程 ' + oc.total + ' 项行动全部完成。<small>お幸せに——祝你们幸福 🎊</small></div><div class="arr">✓</div></div></button>';
     }
 
+    var _cds = store.candidates || [];
+    var _act = _cds.filter(function (c) { return c.stage !== "已止损"; });
+    var _top = null;
+    _act.forEach(function (c) { var f = candFit(c); if (f != null && (_top == null || f > _top)) _top = f; });
+    var _pv = _cds.length ? (_act.length + " 位跟进中" + (_top != null ? " · 最高契合 " + _top + "%" : "")) : "把你在接触的人记进来，按你的标准打分对比";
+    html += '<button class="hubcard" id="tbHub"><div class="s">你的运营中枢</div><div class="m"><div class="ti">候选人对比台<span class="j">気になる人リスト</span></div><div class="ar">→</div></div><div class="pv">' + esc(_pv) + "</div></button>";
+
     html += '<div class="toolbtns">'
          +  '<button class="toolbtn" id="tbApps"><span class="s">结交途径</span><span class="m">软件与相亲渠道</span><span class="j">どこで出会う？</span></button>'
          +  '<button class="toolbtn" id="tbGen"><span class="s">联络话术</span><span class="m">日语消息生成器</span><span class="j">なんて送る？</span></button>'
@@ -738,6 +812,7 @@
     if (nextBtn && na) {
       nextBtn.addEventListener("click", function () { openStage(na.si, itemKey(na.si, na.gi, na.ii)); });
     }
+    document.getElementById("tbHub").addEventListener("click", function () { openTracker(); });
     document.getElementById("tbApps").addEventListener("click", function () { openTools("apps"); });
     document.getElementById("tbGen").addEventListener("click", function () { openTools("gen"); });
     var introClose = document.getElementById("introClose");
@@ -1082,8 +1157,194 @@
     renderTools(focus);
     $home.classList.add("hide");
     $stage.classList.add("hide");
+    $tracker.classList.add("hide");
     $tools.classList.remove("hide");
     if (focus !== "gen") window.scrollTo(0, 0);
+  }
+
+  /* ================= 候选人对比台 ================= */
+  var C_STAGES = ["候补", "联系中", "已见面", "仮交際", "真剣交際", "已止损"];
+  var C_CHANNELS = ["", "結婚相談所", "Omiai", "Pairs", "with", "婚活派对", "朋友介绍", "语言交换", "其他"];
+  var trkView = "list", trkCand = null;
+
+  function uid(p) { return p + Date.now().toString(36) + Math.random().toString(36).slice(2, 5); }
+  function getCand(id) { for (var i = 0; i < store.candidates.length; i++) if (store.candidates[i].id === id) return store.candidates[i]; return null; }
+  function candFit(c) {
+    var crit = store.criteria || [], sum = 0, n = 0;
+    crit.forEach(function (cr) { var s = c.scores && c.scores[cr.id]; if (s) { sum += s; n++; } });
+    return n ? Math.round(sum / n / 5 * 100) : null;
+  }
+  function stageColor(s) {
+    var m = { "候补": "--faint", "联系中": "--ai", "已见面": "--ai", "仮交際": "--gold", "真剣交際": "--beni", "已止损": "--faint" };
+    return m[s] || "--muted";
+  }
+  function chanOpts(v) { return C_CHANNELS.map(function (o) { return '<option value="' + escA(o) + '"' + (o === v ? " selected" : "") + ">" + (o ? esc(o) : "（未选）") + "</option>"; }).join(""); }
+  function stageOpts(v) { return C_STAGES.map(function (o) { return '<option value="' + escA(o) + '"' + (o === (v || "候补") ? " selected" : "") + ">" + esc(o) + "</option>"; }).join(""); }
+  function scoreCell(s) {
+    if (!s) return '<span class="cell" style="color:var(--faint)">—</span>';
+    var bg, col;
+    if (s >= 4) { bg = "var(--gold-tint)"; col = "--gold"; }
+    else if (s === 3) { bg = "transparent"; col = "--muted"; }
+    else { bg = "var(--beni-tint)"; col = "--beni-deep"; }
+    return '<span class="cell" style="background:' + bg + ';color:var(' + col + ')">' + s + "</span>";
+  }
+  function fitCell(f) {
+    if (f == null) return '<span class="cell" style="color:var(--faint)">—</span>';
+    var bg, col;
+    if (f >= 70) { bg = "var(--gold-tint)"; col = "--gold"; }
+    else if (f >= 50) { bg = "transparent"; col = "--muted"; }
+    else { bg = "var(--beni-tint)"; col = "--beni-deep"; }
+    return '<span class="cell" style="background:' + bg + ';color:var(' + col + ')">' + f + "%</span>";
+  }
+  function bindInput(id, setter) { var el = document.getElementById(id); if (!el) return; el.addEventListener("input", function () { setter(el.value); saveStore(store); }); }
+  function bindChange(id, setter) { var el = document.getElementById(id); if (!el) return; el.addEventListener("change", function () { setter(el.value); saveStore(store); }); }
+
+  function renderTracker() {
+    if (trkView === "detail" && trkCand) renderCandDetail();
+    else if (trkView === "compare") renderCompare();
+    else if (trkView === "criteria") renderCriteria();
+    else renderCandList();
+  }
+
+  function renderCandList() {
+    var cs = store.candidates.slice();
+    cs.sort(function (a, b) {
+      var da = a.stage === "已止损" ? 1 : 0, db = b.stage === "已止损" ? 1 : 0;
+      if (da !== db) return da - db;
+      var fa = candFit(a), fb = candFit(b); fa = (fa == null ? -1 : fa); fb = (fb == null ? -1 : fb);
+      return fb - fa;
+    });
+    var html = '<div class="topbar"><button class="back" id="trkBack">← 路线图</button><div class="t"><h2>候选人对比台</h2><div class="sub"><span class="jp">気になる人リスト</span> · 打分 · 对比 · 止损</div></div></div>';
+    html += '<div class="tk-actions"><button class="primary" id="addCand">＋ 添加候选人</button>';
+    html += '<button id="cmpBtn"' + (cs.length < 2 ? " disabled" : "") + ">并排对比</button>";
+    html += '<button id="critBtn">编辑维度</button></div>';
+    if (!cs.length) {
+      html += '<div class="empty">还没有候选人。<br>把你正在接触的人加进来，按你的结婚标准打分、并排对比——避免看走眼，也避免吊死在一个人身上。<br><small>所有信息只存在你这台设备上。</small></div>';
+    } else {
+      cs.forEach(function (c) {
+        var fit = candFit(c), col = stageColor(c.stage);
+        html += '<button class="cand" data-id="' + c.id + '"><div class="r1"><span class="nm">' + esc(c.name || "（未命名）") + "</span>";
+        if (c.channel) html += '<span class="chip">' + esc(c.channel) + "</span>";
+        html += '<span class="cstage" style="color:var(' + col + ')">' + esc(c.stage || "候补") + "</span>";
+        html += '<span class="fit">' + (fit == null ? "—" : fit + "%") + "</span></div>";
+        html += '<div class="bar2"><i style="width:' + (fit == null ? 0 : fit) + '%"></i></div>';
+        if (c.note) html += '<div class="note1">' + esc(c.note.slice(0, 46)) + (c.note.length > 46 ? "…" : "") + "</div>";
+        html += "</button>";
+      });
+    }
+    $tracker.innerHTML = html;
+    document.getElementById("trkBack").addEventListener("click", goHome);
+    document.getElementById("addCand").addEventListener("click", function () {
+      var c = { id: uid("cd"), name: "", channel: "", age: "", stage: "候补", scores: {}, note: "" };
+      store.candidates.push(c); saveStore(store); trkCand = c.id; trkView = "detail"; renderTracker(); window.scrollTo(0, 0);
+    });
+    var cmp = document.getElementById("cmpBtn"); if (cmp && !cmp.disabled) cmp.addEventListener("click", function () { trkView = "compare"; renderTracker(); window.scrollTo(0, 0); });
+    document.getElementById("critBtn").addEventListener("click", function () { trkView = "criteria"; renderTracker(); window.scrollTo(0, 0); });
+    Array.prototype.forEach.call($tracker.querySelectorAll(".cand"), function (btn) {
+      btn.addEventListener("click", function () { trkCand = btn.getAttribute("data-id"); trkView = "detail"; renderTracker(); window.scrollTo(0, 0); });
+    });
+  }
+
+  function renderCandDetail() {
+    var c = getCand(trkCand);
+    if (!c) { trkView = "list"; return renderTracker(); }
+    var html = '<div class="topbar"><button class="back" id="trkBack">← 列表</button><div class="t"><h2>候选人</h2><div class="sub">打分越诚实，对比越有用</div></div></div>';
+    html += '<div class="form-row"><label for="f_name">称呼（昵称即可）</label><input id="f_name" type="text" value="' + escA(c.name) + '" placeholder="例：さくら"></div>';
+    html += '<div class="form-row"><label for="f_chan">认识渠道</label><select id="f_chan">' + chanOpts(c.channel) + "</select></div>";
+    html += '<div class="form-row"><label for="f_age">年龄</label><input id="f_age" type="text" inputmode="numeric" value="' + escA(c.age) + '" placeholder="例：33"></div>';
+    html += '<div class="form-row"><label for="f_stage">阶段</label><select id="f_stage">' + stageOpts(c.stage) + "</select></div>";
+    html += '<div class="group-name">按你的标准打分</div>';
+    var crit = store.criteria || [];
+    if (!crit.length) html += '<div class="note-card">还没有评分维度，去「编辑维度」加几条你最看重的。</div>';
+    crit.forEach(function (cr) {
+      var s = (c.scores && c.scores[cr.id]) || 0;
+      html += '<div class="crit-row"><span class="cl">' + esc(cr.label || "（未命名维度）") + '</span><span class="pips" data-cid="' + cr.id + '">';
+      for (var i = 1; i <= 5; i++) html += '<button class="pip' + (i <= s ? " on" : "") + '" data-v="' + i + '" aria-label="' + i + '分"></button>';
+      html += "</span></div>";
+    });
+    html += '<div class="form-row" style="margin-top:16px"><label for="f_note">备忘（见面印象、要点、下一步）</label><textarea id="f_note" placeholder="例：3/10 初见面，聊得来，想要孩子，愿留在东京。下次约水族馆。">' + esc(c.note || "") + "</textarea></div>";
+    html += '<div class="tk-actions"><button id="delCand" class="danger">删除这位候选人</button></div>';
+    $tracker.innerHTML = html;
+    document.getElementById("trkBack").addEventListener("click", function () { trkView = "list"; renderTracker(); window.scrollTo(0, 0); });
+    bindInput("f_name", function (v) { c.name = v; });
+    bindChange("f_chan", function (v) { c.channel = v; });
+    bindInput("f_age", function (v) { c.age = v; });
+    bindChange("f_stage", function (v) { c.stage = v; });
+    bindInput("f_note", function (v) { c.note = v; });
+    Array.prototype.forEach.call($tracker.querySelectorAll(".pips"), function (row) {
+      var cid = row.getAttribute("data-cid");
+      Array.prototype.forEach.call(row.querySelectorAll(".pip"), function (pip) {
+        pip.addEventListener("click", function () {
+          var v = parseInt(pip.getAttribute("data-v"), 10);
+          c.scores = c.scores || {};
+          c.scores[cid] = (c.scores[cid] === v ? 0 : v);
+          saveStore(store);
+          Array.prototype.forEach.call(row.querySelectorAll(".pip"), function (p) {
+            if (parseInt(p.getAttribute("data-v"), 10) <= (c.scores[cid] || 0)) p.classList.add("on"); else p.classList.remove("on");
+          });
+        });
+      });
+    });
+    document.getElementById("delCand").addEventListener("click", function () {
+      store.candidates = store.candidates.filter(function (x) { return x.id !== c.id; });
+      saveStore(store); trkView = "list"; renderTracker(); window.scrollTo(0, 0);
+    });
+  }
+
+  function renderCompare() {
+    var use = store.candidates.slice();
+    var crit = store.criteria || [];
+    var html = '<div class="topbar"><button class="back" id="trkBack">← 列表</button><div class="t"><h2>并排对比</h2><div class="sub">金色＝强项，红色＝弱项</div></div></div>';
+    if (use.length < 2) {
+      html += '<div class="empty">至少 2 位候选人才能对比。</div>';
+      $tracker.innerHTML = html;
+      document.getElementById("trkBack").addEventListener("click", function () { trkView = "list"; renderTracker(); });
+      return;
+    }
+    use.sort(function (a, b) { var fa = candFit(a), fb = candFit(b); fa = (fa == null ? -1 : fa); fb = (fb == null ? -1 : fb); return fb - fa; });
+    html += '<div class="cmp-wrap"><table class="cmp"><thead><tr><th>维度</th>';
+    use.forEach(function (c) { html += "<th>" + esc(c.name || "—") + "</th>"; });
+    html += "</tr></thead><tbody>";
+    html += "<tr><td>阶段</td>";
+    use.forEach(function (c) { html += '<td style="color:var(' + stageColor(c.stage) + ')">' + esc(c.stage || "候补") + "</td>"; });
+    html += "</tr><tr><td>年龄</td>";
+    use.forEach(function (c) { html += "<td>" + (c.age ? esc(c.age) : "—") + "</td>"; });
+    html += "</tr>";
+    crit.forEach(function (cr) {
+      html += "<tr><td>" + esc(cr.label || "—") + "</td>";
+      use.forEach(function (c) { html += "<td>" + scoreCell((c.scores && c.scores[cr.id]) || 0) + "</td>"; });
+      html += "</tr>";
+    });
+    html += '<tr class="fitrow"><td>契合度</td>';
+    use.forEach(function (c) { html += "<td>" + fitCell(candFit(c)) + "</td>"; });
+    html += "</tr></tbody></table></div>";
+    html += '<div class="note-card">契合度＝已打分维度的平均分。别只看数字：想不想要孩子、能不能一起生活这类根本问题，就算总分高也要一票否决。</div>';
+    $tracker.innerHTML = html;
+    document.getElementById("trkBack").addEventListener("click", function () { trkView = "list"; renderTracker(); window.scrollTo(0, 0); });
+  }
+
+  function renderCriteria() {
+    var html = '<div class="topbar"><button class="back" id="trkBack">← 列表</button><div class="t"><h2>评分维度</h2><div class="sub">改成你最看重的结婚标准</div></div></div>';
+    html += '<div class="note-card">这些维度用于给每位候选人打分，改动会同步到所有人。</div>';
+    (store.criteria || []).forEach(function (cr, i) {
+      html += '<div class="crit-edit"><input type="text" data-i="' + i + '" value="' + escA(cr.label) + '" placeholder="维度名称"><button class="crit-del" data-i="' + i + '" aria-label="删除">✕</button></div>';
+    });
+    html += '<div class="tk-actions"><button class="primary" id="addCrit">＋ 添加维度</button></div>';
+    $tracker.innerHTML = html;
+    document.getElementById("trkBack").addEventListener("click", function () { trkView = "list"; renderTracker(); window.scrollTo(0, 0); });
+    Array.prototype.forEach.call($tracker.querySelectorAll(".crit-edit input"), function (inp) {
+      inp.addEventListener("input", function () { store.criteria[parseInt(inp.getAttribute("data-i"), 10)].label = inp.value; saveStore(store); });
+    });
+    Array.prototype.forEach.call($tracker.querySelectorAll(".crit-del"), function (btn) {
+      btn.addEventListener("click", function () { store.criteria.splice(parseInt(btn.getAttribute("data-i"), 10), 1); saveStore(store); renderTracker(); });
+    });
+    document.getElementById("addCrit").addEventListener("click", function () { store.criteria.push({ id: uid("k"), label: "" }); saveStore(store); renderTracker(); });
+  }
+
+  function openTracker() {
+    trkView = "list"; renderTracker();
+    $home.classList.add("hide"); $stage.classList.add("hide"); $tools.classList.add("hide");
+    $tracker.classList.remove("hide"); window.scrollTo(0, 0);
   }
 
   /* ================= 导航 ================= */
@@ -1091,6 +1352,7 @@
     renderStage(si, focusKey);
     $home.classList.add("hide");
     $tools.classList.add("hide");
+    $tracker.classList.add("hide");
     $stage.classList.remove("hide");
     if (!focusKey) window.scrollTo(0, 0);
   }
@@ -1098,6 +1360,7 @@
     renderHome();
     $stage.classList.add("hide");
     $tools.classList.add("hide");
+    $tracker.classList.add("hide");
     $home.classList.remove("hide");
     window.scrollTo(0, 0);
   }
