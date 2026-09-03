@@ -397,6 +397,19 @@
   .cmp .fitrow td { font-weight: 700; }
   .cell { display: inline-block; min-width: 24px; border-radius: 6px; padding: 1px 7px; font-variant-numeric: tabular-nums; font-weight: 600; }
 
+  /* ---------- 日语资料生成器 ---------- */
+  .hubcard.alt { border-color: var(--ai); background: var(--ai-tint); }
+  .hubcard.alt .s, .hubcard.alt .ar { color: var(--ai); }
+  .pf-out { background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--ai);
+    border-radius: 0 12px 12px 0; padding: 14px; margin-bottom: 12px; box-shadow: var(--shadow); }
+  .pf-out .h { display: flex; align-items: baseline; gap: 8px; margin-bottom: 8px; }
+  .pf-out .h .nm { font-size: 14.5px; font-weight: 700; }
+  .pf-out .h .nj { font-family: var(--font-jp); font-size: 11px; color: var(--faint); }
+  .pf-out .h .ct { margin-left: auto; font-size: 11px; color: var(--faint); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .pf-out .body { font-family: var(--font-jp); font-size: 14.5px; line-height: 1.9; white-space: pre-line; }
+  .pf-out .tip { font-size: 12px; color: var(--muted); margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--line); line-height: 1.6; }
+  .pf-out .cp { margin-top: 10px; width: 100%; border: none; background: var(--cta-bg); color: var(--cta-ink); border-radius: 8px; padding: 10px; font-size: 13.5px; }
+
   .hide { display: none !important; }
   @media (prefers-reduced-motion: reduce) {
     * { transition: none !important; animation: none !important; }
@@ -408,6 +421,7 @@
   <div id="stage" class="hide"></div>
   <div id="tools" class="hide"></div>
   <div id="tracker" class="hide"></div>
+  <div id="profile" class="hide"></div>
 </div>
 <div id="toast" role="status"></div>
 
@@ -664,6 +678,7 @@
   store.checks = store.checks || {};
   store.names = store.names || {};
   store.candidates = store.candidates || [];
+  store.profile = store.profile || {};
   store.criteria = store.criteria || [
     { id: "kids", label: "家庭观·想要孩子" },
     { id: "values", label: "三观·价值观合" },
@@ -709,6 +724,7 @@
   var $stage = document.getElementById("stage");
   var $tools = document.getElementById("tools");
   var $tracker = document.getElementById("tracker");
+  var $profile = document.getElementById("profile");
   var $toast = document.getElementById("toast");
   var toastTimer = null;
   function toast(msg) {
@@ -762,6 +778,9 @@
       html += '<button class="next done" id="nextBtn"><div class="eyebrow">全部完成</div><div class="body"><div class="txt">恭喜！全程 ' + oc.total + ' 项行动全部完成。<small>お幸せに——祝你们幸福 🎊</small></div><div class="arr">✓</div></div></button>';
     }
 
+    var _pfFilled = Object.keys(store.profile || {}).some(function (k) { return (store.profile[k] || "").trim(); });
+    html += '<button class="hubcard alt" id="tbProfile"><div class="s">包装自己</div><div class="m"><div class="ti">日语资料生成器<span class="j">プロフィール作成</span></div><div class="ar">→</div></div><div class="pv">' + (_pfFilled ? "已生成 · 点开复制相谈所 / App / 派对三件套" : "填一次信息，自动生成三种场景的日语资料") + "</div></button>";
+
     var _cds = store.candidates || [];
     var _act = _cds.filter(function (c) { return c.stage !== "已止损"; });
     var _top = null;
@@ -804,6 +823,7 @@
     if (nextBtn && na) {
       nextBtn.addEventListener("click", function () { openStage(na.si, itemKey(na.si, na.gi, na.ii)); });
     }
+    document.getElementById("tbProfile").addEventListener("click", function () { openProfile(); });
     document.getElementById("tbHub").addEventListener("click", function () { openTracker(); });
     document.getElementById("tbApps").addEventListener("click", function () { openTools("apps"); });
     document.getElementById("tbGen").addEventListener("click", function () { openTools("gen"); });
@@ -1150,6 +1170,7 @@
     $home.classList.add("hide");
     $stage.classList.add("hide");
     $tracker.classList.add("hide");
+    $profile.classList.add("hide");
     $tools.classList.remove("hide");
     if (focus !== "gen") window.scrollTo(0, 0);
   }
@@ -1335,8 +1356,102 @@
 
   function openTracker() {
     trkView = "list"; renderTracker();
-    $home.classList.add("hide"); $stage.classList.add("hide"); $tools.classList.add("hide");
+    $home.classList.add("hide"); $stage.classList.add("hide"); $tools.classList.add("hide"); $profile.classList.add("hide");
     $tracker.classList.remove("hide"); window.scrollTo(0, 0);
+  }
+
+  /* ================= 日语资料生成器 ================= */
+  var PROFILE_FIELDS = [
+    { k: "name", label: "呼び名（罗马音或日语读法）", ph: "例：リク / 佐藤" },
+    { k: "age", label: "年龄", ph: "例：37", num: true },
+    { k: "city", label: "居住地（都道府県）", ph: "例：東京 / 大阪" },
+    { k: "from", label: "出身地", ph: "例：上海 / 北京" },
+    { k: "job", label: "职业", ph: "例：ITエンジニア / 会社員" },
+    { k: "years", label: "来日年数", ph: "例：8", num: true },
+    { k: "jp", label: "日语水平", type: "sel", opts: ["日常会話レベル", "ビジネスレベル", "ネイティブに近いレベル", "N2", "N1"] },
+    { k: "hobbies", label: "兴趣爱好", ph: "例：旅行、料理、ジム" },
+    { k: "holiday", label: "休息日怎么过", ph: "例：カフェ巡りや映画鑑賞" },
+    { k: "personality", label: "性格（自评几个词）", ph: "例：穏やかで聞き上手" },
+    { k: "kids", label: "对孩子的想法", type: "sel", opts: ["子供を希望している", "相手と相談して決めたい", "特にこだわらない"] },
+    { k: "looking", label: "想找什么样的人", ph: "例：一緒に笑い合える、思いやりのある方" }
+  ];
+  var pfTexts = [];
+  function pf(k) { return (store.profile[k] || "").trim(); }
+  function pfd(k, d) { return pf(k) || d; }
+  function genSoudan() {
+    var vision = "将来は日本で家庭を築きたいと考えており";
+    var kids = pf("kids");
+    if (kids === "子供を希望している") vision += "、子供にも恵まれたら幸せだと思っています";
+    else if (kids === "相手と相談して決めたい") vision += "、子供のことはお相手と相談しながら決めていきたいです";
+    else vision += "、二人で穏やかに暮らしていけたらと思っています";
+    return "はじめまして。プロフィールをご覧いただき、ありがとうございます。\n"
+      + pfd("from", "中国") + "出身で、" + pfd("years", "数") + "年前に来日し、現在は" + pfd("city", "東京") + "で" + pfd("job", "会社員") + "をしております。日本語は" + pfd("jp", "日常会話レベル") + "で、日本での生活にもすっかり慣れました。\n"
+      + "周りからは" + pfd("personality", "穏やかで誠実だ") + "とよく言われます。休日は" + pfd("holiday", "カフェ巡りや映画鑑賞") + "を楽しんでいます。\n"
+      + "結婚を真剣に考えています。" + vision + "。お互いを思いやりながら、温かい家庭を一緒に築いていけたら幸せです。\n"
+      + pfd("looking", "一緒に笑い合える方") + "と出会えることを、心より楽しみにしております。どうぞよろしくお願いいたします。";
+  }
+  function genApp() {
+    return "はじめまして！" + pfd("from", "中国") + "出身、" + pfd("city", "東京") + "在住の" + pfd("job", "会社員") + "です😊\n"
+      + "来日" + pfd("years", "数") + "年、日本語は" + pfd("jp", "日常会話レベル") + "なので、会話は問題ありません。\n"
+      + "趣味は" + pfd("hobbies", "旅行や料理") + "で、休日は" + pfd("holiday", "カフェ巡りや映画鑑賞") + "をして過ごすことが多いです。\n"
+      + "周りからは" + pfd("personality", "話しやすい") + "とよく言われます。\n"
+      + "結婚を前提に、真剣にお相手を探しています。" + pfd("looking", "一緒に笑い合える方") + "と出会えたら嬉しいです。\n"
+      + "気軽にメッセージください！まずは気軽にお話しできたら嬉しいです😊";
+  }
+  function genParty() {
+    return "はじめまして、" + pfd("name", "◯◯") + "と申します。" + pfd("from", "中国") + "出身で、" + pfd("city", "東京") + "で" + pfd("job", "会社員") + "をしています。来日" + pfd("years", "数") + "年目です。\n"
+      + "趣味は" + pfd("hobbies", "旅行") + "で、休日は" + pfd("holiday", "カフェ巡り") + "をしています。\n"
+      + "今日は素敵なご縁を探しに来ました。結婚を前提に、一緒に温かい家庭を築ける方と出会えたら嬉しいです。\n"
+      + "短い時間ですが、どうぞよろしくお願いします！";
+  }
+  function renderPfOut() {
+    var outs = [
+      { nm: "結婚相談所 PR文", nj: "そうだんじょ", tip: "顾问会用它做你的档案。诚恳、稳定、点明结婚与家庭意向最关键。", text: genSoudan() },
+      { nm: "マッチングアプリ 资料", nj: "アプリ", tip: "首图＋这段文案决定八成效果。可再加一两句只有你有的细节。", text: genApp() },
+      { nm: "婚活パーティー 30秒自我介绍", nj: "パーティー", tip: "开口念，控制在 30 秒，练到不看稿。", text: genParty() }
+    ];
+    var html = "";
+    outs.forEach(function (o, i) {
+      html += '<div class="pf-out"><div class="h"><span class="nm">' + esc(o.nm) + '</span><span class="nj">' + esc(o.nj) + '</span><span class="ct">' + o.text.replace(/\n/g, "").length + ' 字</span></div>';
+      html += '<div class="body">' + esc(o.text) + "</div>";
+      html += '<div class="tip">' + esc(o.tip) + "</div>";
+      html += '<button class="cp" data-i="' + i + '">复制这段</button></div>';
+    });
+    pfTexts = outs.map(function (o) { return o.text; });
+    var box = document.getElementById("pfOut");
+    box.innerHTML = html;
+    Array.prototype.forEach.call(box.querySelectorAll(".cp"), function (btn) {
+      btn.addEventListener("click", function () { copyText(pfTexts[parseInt(btn.getAttribute("data-i"), 10)]); });
+    });
+  }
+  function renderProfile() {
+    var html = '<div class="topbar"><button class="back" id="pfBack">← 路线图</button><div class="t"><h2>日语资料生成器</h2><div class="sub"><span class="jp">プロフィール作成</span> · 相谈所 / App / 派对</div></div></div>';
+    html += '<div class="note-card">填一次信息，自动生成三种场景的日语资料。信息只存在你这台设备上。生成后自己再润色一两句，就有了你的味道。</div>';
+    html += '<div class="group-name">你的信息</div>';
+    PROFILE_FIELDS.forEach(function (f) {
+      html += '<div class="form-row"><label for="pf_' + f.k + '">' + esc(f.label) + "</label>";
+      if (f.type === "sel") {
+        html += '<select id="pf_' + f.k + '" data-k="' + f.k + '"><option value="">（未选）</option>';
+        f.opts.forEach(function (o) { html += '<option value="' + escA(o) + '"' + (pf(f.k) === o ? " selected" : "") + ">" + esc(o) + "</option>"; });
+        html += "</select>";
+      } else {
+        html += '<input id="pf_' + f.k + '" data-k="' + f.k + '" type="text"' + (f.num ? ' inputmode="numeric"' : "") + ' value="' + escA(pf(f.k)) + '" placeholder="' + escA(f.ph || "") + '" autocomplete="off">';
+      }
+      html += "</div>";
+    });
+    html += '<div class="group-name">生成结果</div><div id="pfOut"></div>';
+    $profile.innerHTML = html;
+    document.getElementById("pfBack").addEventListener("click", goHome);
+    Array.prototype.forEach.call($profile.querySelectorAll("[data-k]"), function (el) {
+      var ev = el.tagName === "SELECT" ? "change" : "input";
+      el.addEventListener(ev, function () { store.profile[el.getAttribute("data-k")] = el.value; saveStore(store); renderPfOut(); });
+    });
+    renderPfOut();
+  }
+  function openProfile() {
+    renderProfile();
+    $home.classList.add("hide"); $stage.classList.add("hide"); $tools.classList.add("hide"); $tracker.classList.add("hide");
+    $profile.classList.remove("hide"); window.scrollTo(0, 0);
   }
 
   /* ================= 导航 ================= */
@@ -1345,6 +1460,7 @@
     $home.classList.add("hide");
     $tools.classList.add("hide");
     $tracker.classList.add("hide");
+    $profile.classList.add("hide");
     $stage.classList.remove("hide");
     if (!focusKey) window.scrollTo(0, 0);
   }
@@ -1353,6 +1469,7 @@
     $stage.classList.add("hide");
     $tools.classList.add("hide");
     $tracker.classList.add("hide");
+    $profile.classList.add("hide");
     $home.classList.remove("hide");
     window.scrollTo(0, 0);
   }
