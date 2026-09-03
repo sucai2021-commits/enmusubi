@@ -410,6 +410,18 @@
   .pf-out .tip { font-size: 12px; color: var(--muted); margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--line); line-height: 1.6; }
   .pf-out .cp { margin-top: 10px; width: 100%; border: none; background: var(--cta-bg); color: var(--cta-ink); border-radius: 8px; padding: 10px; font-size: 13.5px; }
 
+  /* ---------- 相谈所咨询清单 ---------- */
+  .qa-card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 13px 15px; margin-bottom: 10px; box-shadow: var(--shadow); }
+  .qa-card .qh { font-size: 14px; font-weight: 700; color: var(--ai); margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+  .qa-card .qh .n { width: 20px; height: 20px; flex: none; border-radius: 50%; background: var(--ai-tint); color: var(--ai); font-size: 12px; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+  .qa-card ul { list-style: none; }
+  .qa-card li { padding: 7px 0; border-bottom: 1px dashed var(--line); }
+  .qa-card li:last-child { border-bottom: none; }
+  .qa-card .jp { font-family: var(--font-jp); font-size: 14px; line-height: 1.65; }
+  .qa-card .cn { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .qa-card .why { font-size: 12px; color: var(--muted); margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); line-height: 1.7; }
+  .qa-card .why b { color: var(--beni-deep); }
+
   .hide { display: none !important; }
   @media (prefers-reduced-motion: reduce) {
     * { transition: none !important; animation: none !important; }
@@ -969,7 +981,7 @@
       apps: [
         { nm: "街コンジャパン", nj: "machicon JAPAN", tags: ["聚合平台", "单场报名"], desc: "街コン和婚活派对的最大聚合报名平台，按城市、年龄段、主题（动漫/美食/运动）筛选场次，当天到场即可。", meta: "男性单场约 3,000〜8,000 日元", url: "https://machicon.jp" },
         { nm: "PARTY☆PARTY", nj: "パーティーパーティー", tags: ["婚活派对"], desc: "IBJ 旗下的大型婚活派对品牌：一对一轮换聊天、当场配对，认真度比街コン高。", meta: "男性单场约 4,000〜7,000 日元", url: "https://www.partyparty.jp" },
-        { nm: "結婚相談所", nj: "IBJ 加盟店等", tags: ["最认真", "最贵"], desc: "实名审查＋专属顾问＋安排见面，成婚率数据公开，是日本最认真的相亲形态。外国人入会通常要求在日居住与日语能力，各店条件不同，先免费咨询再定：IBJ 官网可按地区搜加盟店，オーネット、ツヴァイ是可对比的大手直营。", meta: "年费约 20〜60 万日元起（入会金＋月费＋成婚料）", links: [ { label: "IBJ 連盟", url: "https://www.ibjapan.jp" }, { label: "オーネット", url: "https://onet.co.jp" }, { label: "ツヴァイ", url: "https://www.zwei.com" } ] },
+        { nm: "結婚相談所", nj: "IBJ 加盟店等", tags: ["最认真", "最贵"], desc: "实名审查＋专属顾问＋安排见面，成婚率数据公开，是日本最认真的相亲形态。外国人入会通常要求在日居住与日语能力，各店条件不同，先免费咨询再定：IBJ 官网可按地区搜加盟店，オーネット、ツヴァイ是可对比的大手直营。去咨询前先看本页下方的「相谈所咨询·必问清单」。", meta: "年费约 20〜60 万日元起（入会金＋月费＋成婚料）", links: [ { label: "IBJ 連盟", url: "https://www.ibjapan.jp" }, { label: "オーネット", url: "https://onet.co.jp" }, { label: "ツヴァイ", url: "https://www.zwei.com" } ] },
         { nm: "相席屋・相席ラウンジ", nj: "あいせき", tags: ["随到随聊"], desc: "到店随机与女生拼桌吃饭聊天，男方按时间付费、女方免费。当练日语口语和胆量的场所，别当主战场。", meta: "男性按时计费（每 30 分钟约 1,500〜2,000 日元）" }
       ] },
     { name: "人在国内想相亲？先看这条",
@@ -979,6 +991,53 @@
       apps: [
         { nm: "LINE", nj: "ライン", tags: ["必备", "日本的微信"], desc: "日本人的日常联络全在 LINE 上，交换 LINE 本身就是关系升级的标志。约会安排、日常分享都发生在这里。", meta: "免费", warn: "注意：中国大陆网络环境下无法直接使用；在华日本人大多装了微信，国内场景优先加微信。", url: "https://line.me" }
       ] }
+  ];
+
+  /* ================= 相谈所咨询 · 必问清单 ================= */
+  var SOUDAN_QA = [
+    { cat: "外国籍·前提条件",
+      items: [
+        { jp: "外国籍でも入会できますか？必要な在留資格は？", cn: "外国籍能入会吗？需要什么在留资格？" },
+        { jp: "日本語はどのくらいのレベルが求められますか？", cn: "对日语水平有什么要求？" },
+        { jp: "中国出身の会員や、成婚の実績はありますか？", cn: "有中国出身的会员或成婚案例吗？" }
+      ],
+      why: "有些相谈所对外国人经验少、甚至有隐性限制，先问清你到底能不能顺利进。",
+      flag: "含糊说“应该可以”，却给不出任何实际案例。" },
+    { cat: "费用内訳（最关键）",
+      items: [
+        { jp: "入会金・月会費・お見合い料・成婚料は、それぞれいくらですか？", cn: "入会金、月费、每次见合料、成婚料各是多少？" },
+        { jp: "途中で退会する場合の返金や違約金はありますか？", cn: "中途退会有退款或违约金吗？" },
+        { jp: "費用の総額がわかる書面をいただけますか？", cn: "能给一份写明总费用的书面材料吗？" }
+      ],
+      why: "成婚料常是 10〜30 万日元一次性，各项加起来才是真实成本，必须逐项问清。",
+      flag: "不肯给书面费用表、退会条款苛刻、成婚料明显偏高。" },
+    { cat: "会员构成",
+      items: [
+        { jp: "会員数と、30代後半〜40代の女性会員はどのくらいいますか？", cn: "会员总数，以及 30 后半〜40 代女性会员大概多少？" },
+        { jp: "男女比は？どの連盟に加盟していますか？", cn: "男女比多少？加盟哪个连盟（如 IBJ）？" }
+      ],
+      why: "这直接决定你实际能见到多少合适对象；加盟大连盟＝可匹配的人多几十倍。",
+      flag: "只说“很多”给不出数字，或不属于大连盟。" },
+    { cat: "支持内容",
+      items: [
+        { jp: "担当カウンセラーは専任ですか？お見合いはどのように設定されますか？", cn: "有专任顾问吗？见合怎么安排？" },
+        { jp: "お見合い後のフィードバックや、交際中の相談はできますか？", cn: "见合后有反馈吗？交往中能找顾问咨询吗？" }
+      ],
+      why: "相谈所的核心价值就在顾问。作为外国人，一个愿意帮你调整打法的顾问尤其重要。",
+      flag: "放养式、顾问频繁更换、只卖系统不给人。" },
+    { cat: "实绩·成婚定义",
+      items: [
+        { jp: "成婚率と、平均の成婚期間を教えてください。", cn: "成婚率和平均成婚周期是多少？" },
+        { jp: "御社での「成婚」の定義は何ですか？", cn: "贵所对“成婚”的定义是什么？" }
+      ],
+      why: "各家对“成婚”定义不同（真剣交際成立／婚約／入籍），定义不同，数字天差地别。",
+      flag: "定义模糊，或拿连盟整体数字冒充自家实绩。" },
+    { cat: "签约前",
+      items: [
+        { jp: "契約書を持ち帰って検討してもよいですか？クーリングオフは可能ですか？", cn: "合同能带回去考虑吗？可以冷静期解约吗？" }
+      ],
+      why: "无料相談的目标是问清、对比，不当场签。合同带回家看条款是你的正当权利。",
+      flag: "用“今天入会有优惠”催你当场签单。" }
   ];
 
   /* ================= 联络工具 · 消息生成器 ================= */
@@ -1134,6 +1193,17 @@
         if (a.warn) html += '<div class="warn2">' + esc(a.warn) + "</div>";
         html += "</div>";
       });
+    });
+    html += "</section>";
+
+    html += '<section class="sec" id="secSoudan"><div class="sec-head"><span class="dot"></span><h3>相谈所咨询·必问清单</h3><span class="rule"></span></div>';
+    html += '<div class="note-card">無料相談（免费咨询）阶段的目标是问清、做对比，<b>不当场签约</b>。约 2〜3 家，带着这份清单逐条问，同时观察顾问是否真诚、有没有逼单。</div>';
+    SOUDAN_QA.forEach(function (g, gi) {
+      html += '<div class="qa-card"><div class="qh"><span class="n">' + (gi + 1) + "</span>" + esc(g.cat) + "</div><ul>";
+      g.items.forEach(function (it) {
+        html += '<li><div class="jp">' + esc(it.jp) + '</div><div class="cn">' + esc(it.cn) + "</div></li>";
+      });
+      html += '</ul><div class="why">' + esc(g.why) + '<br><b>🚩 红旗：</b>' + esc(g.flag) + "</div></div>";
     });
     html += "</section>";
 
